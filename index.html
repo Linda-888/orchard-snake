@@ -5,6 +5,13 @@
 <title>Orchard Snake</title>
 <meta name="claude:search" content="Orchard Snake is a snake game with levels, in the style of slither games. Steer a blue snake freely around an orchard with the mouse, arrow keys or touch, eat fruit to reach each level’s points goal, and from level 4 roam an endless map while rival snakes compete for fruit. Levels run through spring, summer, autumn and winter and get harder. A classic mode keeps the original grid snake on a wood-framed board with solid or open walls.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#98ca5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Orchard Snake">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
 <style>
@@ -190,7 +197,8 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
     <div id="years" hidden><button id="yback" aria-label="Earlier year"><svg viewBox="0 0 24 24"><path d="M5 12l13-9v18z"/></svg></button><strong id="yname"></strong><button id="ynext" aria-label="Later year"><svg viewBox="0 0 24 24"><path d="M19 12L6 21V3z"/></svg></button></div>
     <div class="tiles" id="tiles"></div>
     <div class="pick"><strong id="pname"></strong><p id="pinfo"></p><p id="ptip"></p></div>
-    <div class="row"><button class="main" id="play">Play</button><button id="toclassic">Classic mode</button></div>
+    <div class="row"><button class="main" id="play">Play</button><button id="toclassic">Classic mode</button><button id="install" aria-expanded="false" hidden>Install app</button></div>
+    <p id="steps" role="status" hidden></p>
     <p class="how"><span>Steer with the mouse or arrow keys. Hold Space or the mouse button to boost.</span><span>Drag anywhere to steer. Hold Boost to sprint.</span> Boosting burns length.</p>
   </div>
   <div id="card" class="sheet" role="status" hidden><strong id="cttl"></strong><p id="cmsg"></p><p id="cnext"></p><div class="row"><button class="main" id="cgo"></button><button id="cback">Levels</button></div></div>
@@ -952,6 +960,32 @@ function fitWorld(){
   const d=Math.min(2,devicePixelRatio||1);wc.width=Math.round(W*d);wc.height=Math.round(H*d);
   // About 540 squares fit on screen whatever its shape, and never more than 40 along one side
   unit=Math.round(Math.max(Math.sqrt(W*H/540),Math.max(W,H)/40)*d);
+}
+
+// ---------- Install as an app, play offline ----------
+const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+let offer=null;
+function steps(){
+  const ua=navigator.userAgent,safari=/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|FxiOS|Edg/.test(ua);
+  if(/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)return'Tap the Share button (it may be inside the ••• menu), then choose Add to Home Screen.';
+  if(/Android/.test(ua))return'Open the browser menu, then choose Install app or Add to Home screen.';
+  if(/Macintosh/.test(ua)&&safari)return'In the menu bar, choose File, then Add to Dock.';
+  if(/Edg/.test(ua))return'Open the ••• menu, choose More tools, then Apps, then Install this site as an app.';
+  if(/Chrome/.test(ua))return'Open the ⋮ menu, choose Cast, save and share, then Install page as app.';
+  return/Macintosh/.test(ua)?'Open this page in Safari, Chrome or Edge to install it.':'Open this page in Chrome or Edge to install it.';
+}
+// Only a real website can be installed: not a local file, and not a page shown inside another one
+if(window.top===window&&'serviceWorker'in navigator&&/^http/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  $('install').hidden=installed;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e});
+  addEventListener('appinstalled',()=>{offer=null;$('install').hidden=$('steps').hidden=true});
+  $('install').onclick=async()=>{
+    // Chrome and Edge can show their own install window; if that fails, show the steps instead
+    if(offer){const o=offer;offer=null;try{await o.prompt();return}catch{}}
+    const open=$('steps').hidden;$('steps').textContent=steps();$('steps').hidden=!open;$('install').setAttribute('aria-expanded',open);
+    if(open)$('steps').scrollIntoView({block:'nearest'});
+  };
 }
 
 // ---------- Start-up ----------
