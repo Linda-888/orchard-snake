@@ -99,12 +99,19 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 .tiles button[aria-pressed=true]{outline:4px solid var(--go);outline-offset:-1px}
 .tiles svg{width:18px;fill:currentColor;opacity:.75}
 .pick{border-top:1.5px solid var(--line);padding-top:14px}
-.pick strong,#card strong{display:block;font:400 26px/1.15 "Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
+.pick strong,#card strong,#brief>strong{display:block;font:400 26px/1.15 "Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .row button{flex:1 1 auto;min-height:50px;border:1.5px solid var(--line);white-space:nowrap}
 .row button:hover{background:var(--line)}
 .row .main{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:700;font-size:18px;flex-grow:3}
 .row .main:hover{background:var(--go)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:14px 0 16px}
+.facts dt{font-size:15px;line-height:1.5}
+.facts dd{font-size:16px;font-weight:400;line-height:1.45}
+.facts #bgoal{font-weight:700}
+.facts #bavoid{font-weight:600;color:light-dark(#b3261e,#ffa49b)}
+.menu.four{grid-template-columns:repeat(4,auto);justify-content:space-between;border-top:1.5px solid var(--line);padding-top:14px}
+.menu.four li{flex-wrap:nowrap;font-weight:700;font-size:16px;gap:6px}
 #card p,#toast{text-wrap:balance}
 #card{text-align:center;width:min(380px,100vw - 32px);top:auto;bottom:max(24px,8%);transform:translateX(-50%)}
 #years{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
@@ -127,8 +134,8 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 #boost{position:absolute;right:20px;bottom:28px;width:92px;height:92px;border-radius:50%;background:var(--go);color:var(--goink);font-weight:700;touch-action:none;display:none}
 #boost:active{transform:scale(.94)}
 @media(pointer:coarse){#boost{display:block}.how span{display:none}.how span+span{display:inline}}
-@media(min-width:900px){#home{left:44px;transform:translateY(-50%)}}
-@media(max-width:480px){.sheet{padding:18px}.sheet h1{font-size:36px}.tiles{grid-template-rows:auto repeat(3,50px)}}
+@media(min-width:900px){#home,#brief{left:44px;transform:translateY(-50%)}}
+@media(max-width:480px){.sheet{padding:18px}.facts{gap:8px 12px}.facts dt{font-size:14px;line-height:1.55}.facts dd{font-size:15px}.menu.four li{gap:3px}.menu.four canvas{width:30px;height:30px}.sheet h1{font-size:36px}.tiles{grid-template-rows:auto repeat(3,50px)}}
 @media(prefers-reduced-motion:reduce){.bar i,#toast{transition:none}}
 </style>
 </head>
@@ -173,9 +180,9 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
     <p id="note" role="status"></p>
     <ul class="menu" id="menu">
       <li><canvas data-f="apple" width="96" height="96"></canvas><span>Apple<b>10 points</b></span></li>
-      <li><canvas data-f="orange" width="96" height="96"></canvas><span>Orange<b>10 points</b></span></li>
-      <li><canvas data-f="cherry" width="96" height="96"></canvas><span>Cherry<b>10 points</b></span></li>
-      <li><canvas data-f="peach" width="96" height="96"></canvas><span>Timed peach<b>Up to 65</b></span></li>
+      <li><canvas data-f="orange" width="96" height="96"></canvas><span>Orange<b>15 points</b></span></li>
+      <li><canvas data-f="cherry" width="96" height="96"></canvas><span>Cherry<b>5 points</b></span></li>
+      <li><canvas data-f="peach" width="96" height="96"></canvas><span>Timed peach<b>40 to 60</b></span></li>
     </ul>
     <p class="keys"><span>Steer</span><span>Arrow keys or WASD</span><span>Pause</span><span>Space</span><span>Restart</span><span>R</span><span>Mute</span><span>M</span></p>
   </section>
@@ -201,12 +208,30 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
     <p id="steps" role="status" hidden></p>
     <p class="how"><span>Steer with the mouse or arrow keys. Hold Space or the mouse button to boost.</span><span>Drag anywhere to steer. Hold Boost to sprint.</span> Boosting burns length.</p>
   </div>
+  <div id="brief" class="sheet" role="dialog" aria-labelledby="btitle" hidden>
+    <strong id="btitle"></strong>
+    <dl class="facts">
+      <dt>Goal</dt><dd id="bgoal"></dd>
+      <dt>New here</dt><dd id="bnew"></dd>
+      <dt>How to play</dt><dd class="how"><span>Point the mouse or use the arrow keys to turn. Hold Space or the mouse button to boost.</span><span>Drag anywhere to turn. Hold the Boost button to sprint.</span> Boosting makes you shorter.</dd>
+      <dt>You lose if</dt><dd><b id="bavoid"></b> Crossing your own tail is safe.</dd>
+    </dl>
+    <ul class="menu four">
+      <li><canvas data-f="cherry" width="96" height="96"></canvas><span>5</span></li>
+      <li><canvas data-f="apple" width="96" height="96"></canvas><span>10</span></li>
+      <li><canvas data-f="orange" width="96" height="96"></canvas><span>15</span></li>
+      <li><canvas data-f="peach" width="96" height="96"></canvas><span>40 to 60</span></li>
+    </ul>
+    <div class="row"><button class="main" id="bgo">Start</button><button id="bback">Levels</button></div>
+  </div>
   <div id="card" class="sheet" role="status" hidden><strong id="cttl"></strong><p id="cmsg"></p><p id="cnext"></p><div class="row"><button class="main" id="cgo"></button><button id="cback">Levels</button></div></div>
 </section>
 <script>
 {
 //#region logic: pure rules, no DOM
-const N=17,DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},SPEED={slow:175,mid:130,fast:92},KINDS=['apple','orange','cherry'],PEACH=45;
+const N=17,DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},SPEED={slow:175,mid:130,fast:92},KINDS=['apple','orange','cherry'],POINTS={cherry:5,apple:10,orange:15};
+// A peach is worth 40 to 60 points, picked at random. The more it is worth, the sooner it goes.
+const peachValue=rnd=>40+Math.floor(rnd()*21);
 const same=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
 function newGame({speed='mid',wrap='wall'}={}){
   return{speed,wrap,body:[[8,4],[7,4],[6,4],[5,4],[4,4],[4,3]],dir:[1,0],q:[],food:{at:[12,4],kind:'apple'},bonus:null,
@@ -241,12 +266,12 @@ function step(g,rnd=Math.random){
   g.bulges=g.bulges.map(b=>b+1).filter(b=>b<g.body.length);
   if(g.bonus&&!peach&&--g.bonus.ttl<=0)g.bonus=null;
   if(grow)g.bulges.push(0);
-  if(peach){g.gain=20+g.bonus.ttl;g.score+=g.gain;g.bonus=null}
+  if(peach){g.gain=g.bonus.v;g.score+=g.gain;g.bonus=null}
   if(ate){
-    g.gain=10;g.score+=10;g.eaten++;g.food=null;
+    g.gain=POINTS[g.food.kind];g.score+=g.gain;g.eaten++;g.food=null;
     const c=freeCell(g,rnd);
     if(c)g.food={at:c,kind:KINDS[Math.floor(rnd()*KINDS.length)]};
-    if(g.eaten%5===0&&!g.bonus){const b=freeCell(g,rnd);if(b)g.bonus={at:b,ttl:PEACH}}
+    if(g.eaten%5===0&&!g.bonus){const b=freeCell(g,rnd);if(b){const v=peachValue(rnd);g.bonus={at:b,v,ttl:85-v,life:85-v}}}
   }
   if(!g.food){const c=freeCell(g,rnd);if(c)g.food={at:c,kind:'apple'};else{g.state='won';return'win'}}
   return peach?'peach':ate?'eat':'move';
@@ -260,18 +285,30 @@ const SEASONS=['Spring','Summer','Autumn','Winter'];
 const NAMES=['Bramble','Pip','Nettle','Russet','Mulch','Thistle','Quince','Bracken','Damson','Twig','Burdock','Clover','Sorrel','Medlar','Hazel','Yarrow','Fennel','Sloe'];
 // half: distance from the centre to the fence, 0 for endless. aggr: how often rivals come after you.
 const LEVELS=[
-  {name:'Seedbed',goal:150,half:11,rivals:0,speed:4.8,aggr:0,trees:0,fruit:.026,tip:'Eat fruit to reach the goal. Keep off the fence.'},
-  {name:'Young trees',goal:250,half:16,rivals:0,speed:5,aggr:0,trees:.6,fruit:.026,tip:'Trees are solid. Steer around them.'},
-  {name:'New neighbours',goal:350,half:19,rivals:2,speed:5,aggr:0,trees:.35,fruit:.026,tip:'Other snakes live here. Don’t run into them; let them run into you.'},
-  {name:'Through the gate',goal:450,half:0,rivals:4,speed:5.1,aggr:0,trees:.4,fruit:.025,tip:'The fence is gone. The orchard never ends.'},
-  {name:'Long grass',goal:550,half:0,rivals:6,speed:5.2,aggr:.1,trees:.4,fruit:.025,tip:'Block a rival with your body, then eat what it drops.'},
-  {name:'High summer',goal:700,half:0,rivals:7,speed:5.3,aggr:.2,trees:.45,fruit:.025,tip:'Some snakes now come after you.'},
-  {name:'Windfall',goal:900,half:0,rivals:9,speed:5.4,aggr:.2,trees:.45,fruit:.036,tip:'Fruit everywhere, and everyone wants it.'},
-  {name:'Crowded rows',goal:1000,half:0,rivals:11,speed:5.5,aggr:.3,trees:.6,fruit:.027,tip:'More trees, more snakes, less room.'},
-  {name:'Last harvest',goal:1150,half:0,rivals:11,speed:5.7,aggr:.3,trees:.45,fruit:.03,tip:'Everyone is fattening up for winter.'},
-  {name:'First frost',goal:1300,half:0,rivals:10,speed:6,aggr:.3,trees:.4,fruit:.028,tip:'Frozen ground. Everything moves faster.'},
-  {name:'Bare branches',goal:1400,half:0,rivals:11,speed:6,aggr:.35,trees:.45,fruit:.017,tip:'Fruit is scarce. Rivals are worth more than apples.'},
-  {name:'Midwinter',goal:1600,half:0,rivals:14,speed:6.1,aggr:.4,trees:.4,fruit:.03,tip:'Hungry snakes everywhere, and a long way to go.'}
+  {name:'Seedbed',goal:150,half:11,rivals:0,speed:4.8,aggr:0,trees:0,fruit:.026,tip:'Eat fruit to reach the goal. Keep off the fence.',
+    news:'Eat fruit to score and grow. Peaches are worth the most, but they don’t wait: the number shows the score, and the bigger it is, the sooner the peach goes.'},
+  {name:'Young trees',goal:250,half:16,rivals:0,speed:5,aggr:0,trees:.6,fruit:.026,tip:'Trees are solid. Steer around them.',
+    news:'Trees. They are solid, so steer around them.'},
+  {name:'New neighbours',goal:350,half:19,rivals:2,speed:5,aggr:0,trees:.35,fruit:.026,tip:'Other snakes live here. Don’t run into them; let them run into you.',
+    news:'Other snakes. If one runs into your body, it drops cherries and you get 25 points.'},
+  {name:'Through the gate',goal:450,half:0,rivals:4,speed:5.1,aggr:0,trees:.4,fruit:.025,tip:'The fence is gone. The orchard never ends.',
+    news:'No fence. The orchard goes on for ever, so explore. The round map shows who is near.'},
+  {name:'Long grass',goal:550,half:0,rivals:6,speed:5.2,aggr:.1,trees:.4,fruit:.025,tip:'Block a rival with your body, then eat what it drops.',
+    news:'Hunters. Now and then a snake tries to cut across your path. Turn away early, or boost past it.'},
+  {name:'High summer',goal:700,half:0,rivals:7,speed:5.3,aggr:.2,trees:.45,fruit:.025,tip:'Some snakes now come after you.',
+    news:'More hunters. Swing your body across a snake’s path to block it, then eat what it drops.'},
+  {name:'Windfall',goal:900,half:0,rivals:9,speed:5.4,aggr:.2,trees:.45,fruit:.036,tip:'Fruit everywhere, and everyone wants it.',
+    news:'Much more fruit on the ground, and more snakes racing you for it.'},
+  {name:'Crowded rows',goal:1000,half:0,rivals:11,speed:5.5,aggr:.3,trees:.6,fruit:.027,tip:'More trees, more snakes, less room.',
+    news:'Trees grow closer together. Look for the gap before you boost.'},
+  {name:'Last harvest',goal:1150,half:0,rivals:11,speed:5.7,aggr:.3,trees:.45,fruit:.03,tip:'Everyone is fattening up for winter.',
+    news:'More than one snake can hunt you at the same time.'},
+  {name:'First frost',goal:1300,half:0,rivals:10,speed:6,aggr:.3,trees:.4,fruit:.028,tip:'Frozen ground. Everything moves faster.',
+    news:'Frozen ground. Every snake moves faster, you included, so turn earlier.'},
+  {name:'Bare branches',goal:1400,half:0,rivals:11,speed:6,aggr:.35,trees:.45,fruit:.017,tip:'Fruit is scarce. Rivals are worth more than apples.',
+    news:'Fruit is scarce. Blocking snakes for their cherries pays better than searching.'},
+  {name:'Midwinter',goal:1600,half:0,rivals:14,speed:6.1,aggr:.4,trees:.4,fruit:.03,tip:'Hungry snakes everywhere, and a long way to go.',
+    news:'The biggest crowd of the year. Keep to the edge of it and pick up what others drop.'}
 ];
 // Past level 12 the year starts again, harder each time round
 function levelCfg(n){
@@ -302,7 +339,7 @@ function makeSnake(w,x,y,a,len,ai){
 function makeWorld(n,rnd=Math.random,demo=false){
   const cfg=levelCfg(n);
   if(demo)Object.assign(cfg,{half:0,rivals:9,goal:1e9,trees:.45,aggr:0,fruit:.04});
-  const w={n,cfg,t:0,score:0,kills:0,state:demo?'menu':'playing',why:'',snakes:[],food:[],wait:0,nid:0,ev:[]};
+  const w={n,cfg,t:0,score:0,kills:0,state:demo?'menu':'playing',why:'',snakes:[],food:[],wait:0,nid:0,ev:[],view:[14,9]};
   const me=makeSnake(w,0,0,0,14,demo);me.look=-1;me.name='You';
   for(let i=1;i<=14;i++)me.trail.push([-i*SEG,0]);
   w.snakes.push(me);
@@ -310,6 +347,8 @@ function makeWorld(n,rnd=Math.random,demo=false){
   for(let i=0;i<cfg.rivals;i++)addRival(w,rnd,true);
   return w;
 }
+// Seconds a peach lasts once you can see it: 12 for 40 points, 5 for 60
+const peachTime=v=>12-(v-40)*.35;
 const foodGoal=w=>Math.round(w.cfg.fruit*(w.cfg.half?(w.cfg.half*2)**2:Math.PI*FAR*FAR));
 function addFruit(w,rnd,first){
   const me=w.snakes[0],h=w.cfg.half;
@@ -322,8 +361,10 @@ function addFruit(w,rnd,first){
       x=me.x+Math.cos(a)*d;y=me.y+Math.sin(a)*d;
     }
     if(Math.hypot(x-me.x,y-me.y)<2.5||treesNear(w,x,y,2).some(t=>Math.hypot(t.x-x,t.y-y)<t.r+.7))continue;
-    const k=rnd(),[kind,v]=k<.03?['peach',40]:k<.38?['cherry',5]:k<.7?['orange',10]:['apple',10];
-    w.food.push({x,y,kind,v,at:first?-9:w.t});return;
+    const k=rnd(),kind=k<.035?'peach':k<.4?'cherry':k<.76?'apple':'orange',v=POINTS[kind]||peachValue(rnd);
+    const f={x,y,kind,v,at:first?-9:w.t};
+    if(kind==='peach')f.left=peachTime(v);
+    w.food.push(f);return;
   }
 }
 function blocked(w,x,y,pad){
@@ -416,7 +457,13 @@ function tickWorld(w,dt,rnd=Math.random){
   const me=w.snakes[0];w.t+=dt;
   for(const s of w.snakes)if(s.ai&&(s.think-=dt)<=0)think(w,s,rnd);
   for(const s of w.snakes)moveSnake(w,s,dt);
+  const[vx,vy]=w.view||[14,9];
   w.food=w.food.filter(f=>{
+    // A peach's clock starts when it comes into view, so none is wasted out of sight
+    if(f.left!==undefined){
+      f.seen||=Math.abs(f.x-me.x)<vx&&Math.abs(f.y-me.y)<vy;
+      if(f.seen&&(f.left-=dt)<=0){w.ev.push({t:'late',x:f.x,y:f.y});return false}
+    }
     for(const s of w.snakes){
       const d=dist(f,s),R=girth(s);
       if(d<R+.35){
@@ -508,7 +555,7 @@ function fruit(kind,[x,y],now,big=1){
 }
 function menu(){
   const main=ctx;
-  for(const c of document.querySelectorAll('#menu canvas')){ctx=c.getContext('2d');ctx.setTransform(96,0,0,96,48,50);FRUIT[c.dataset.f]()}
+  for(const c of document.querySelectorAll('canvas[data-f]')){ctx=c.getContext('2d');ctx.setTransform(96,0,0,96,48,50);FRUIT[c.dataset.f]()}
   ctx=main;
 }
 // Unroll the body into one continuous line (with open walls it runs off the board and is shifted back when drawn), sampling curves at the corners
@@ -578,6 +625,12 @@ function face(x,y,a,k,[skin,edge],{dead,bite,now}){
   }
   ctx.restore();
 }
+// White text with a dark edge. Some browsers round fractional font sizes, so it is drawn at pixel size.
+function tag(s,x,y,alpha=1){
+  ctx.save();ctx.scale(1/cell,1/cell);ctx.globalAlpha=alpha;ctx.textAlign='center';ctx.lineJoin='round';ctx.font=`700 ${Math.round(cell*.8)}px system-ui,sans-serif`;
+  const X=Math.min(N-1,Math.max(1,x))*cell;
+  ctx.lineWidth=cell*.16;ctx.strokeStyle='#173321';ctx.strokeText(s,X,y*cell);ctx.fillStyle='#ffffff';ctx.fillText(s,X,y*cell);ctx.restore();
+}
 function draw(now,dt){
   const t=g.state==='playing'||g.state==='paused'?(calm.matches?1:Math.min(1,acc/stepMs(g))):1;
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(lawn,0,0);
@@ -586,20 +639,16 @@ function draw(now,dt){
   if(g.food)fruit(g.food.kind,g.food.at,now);
   if(g.bonus){
     const[x,y]=g.bonus.at;
-    ctx.strokeStyle='#ffffffb0';ctx.lineWidth=.1;ctx.lineCap='round';ctx.beginPath();ctx.arc(x+.5,y+.5,.62,-TAU/4,-TAU/4+TAU*g.bonus.ttl/PEACH);ctx.stroke();
+    ctx.strokeStyle='#ffffffb0';ctx.lineWidth=.1;ctx.lineCap='round';ctx.beginPath();ctx.arc(x+.5,y+.5,.62,-TAU/4,-TAU/4+TAU*g.bonus.ttl/g.bonus.life);ctx.stroke();
     fruit('peach',g.bonus.at,now,1.12);
   }
   snake(t,now);
+  if(g.bonus)tag(g.bonus.v,g.bonus.at[0]+.5,g.bonus.at[1]<1?g.bonus.at[1]+1.75:g.bonus.at[1]-.2);
   bits=bits.filter(b=>(b.life-=dt)>0);
   for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=dt*.00001;dot(b.x,b.y,.09*b.life/500,b.c)}
   pops=pops.filter(p=>(p.life-=dt)>0);
   ctx.textAlign='center';ctx.lineJoin='round';
-  for(const p of pops){
-    // Some browsers round fractional font sizes, so draw the text at pixel size
-    ctx.save();ctx.scale(1/cell,1/cell);ctx.globalAlpha=Math.min(1,p.life/300);ctx.font=`700 ${Math.round(cell*.8)}px system-ui,sans-serif`;
-    const X=Math.min(N-1,Math.max(1,p.x))*cell,Y=Math.max(.9,p.y-(calm.matches?.4:(800-p.life)/800))*cell;
-    ctx.lineWidth=cell*.16;ctx.strokeStyle='#173321';ctx.strokeText(p.s,X,Y);ctx.fillStyle='#ffffff';ctx.fillText(p.s,X,Y);ctx.restore();
-  }
+  for(const p of pops)tag(p.s,p.x,Math.max(.9,p.y-(calm.matches?.4:(800-p.life)/800)),Math.min(1,p.life/300));
 }
 
 // ---------- Game flow ----------
@@ -695,7 +744,7 @@ addEventListener('blur',away);document.addEventListener('visibilitychange',()=>d
 const wc=$('world'),LOOKS=[['#e5484d','#8f1d2c','#ffd9c9'],['#8b4fd6','#4d2487','#e3ccff'],['#f08a24','#994a08','#fff0c2'],['#1fa38a','#0b5a4c','#c9fff0'],['#e0559a','#8a2459','#ffd6ea'],['#5b6472','#2b313b','#dfe5ee'],['#a5612a','#5a300f','#ffdca8'],['#c2ac1f','#6b5d08','#fffbc2']],MINE=['#3358f4','#1a2f9e','#ffd84a'],GREY=['#7e89ad','#4a5478','#c9cede'];
 const LAWN=[['#a4d46a','#98ca5f','#7fb548','#ffffff','#f7c843'],['#8ecb58','#81bf4d','#5fa03c','#ffd84a','#c9781a'],['#e6bd62','#dcb053','#b98532','#d9542b','#a83a1c'],['#e8f1f7','#dae7f0','#b0c8d8','#ffffff','#c5d8e6']];
 const CANOPY=[['#3f8f4a','#5fb35c','#ffc4d6'],['#2f7a3d','#4a9d4c','#ef3b33'],['#b8501f','#e07b2c','#ffcf5a'],['#4f7d6b','#f4f9fc','#c3d6e2']],PETAL=['#ffd1de',null,'#d9542b','#ffffff'];
-let mode='adv',prog=load('snake.adv',{open:1,times:{}}),w=null,pick=1,unit=0,zoom=1,tile=null,sprite={},art='',abits=[],apops=[],jolt=0,chain=0,chainAt=0,quietUntil=0,toastOff=0;
+let mode='adv',prog=load('snake.adv',{open:1,times:{}}),w=null,pick=1,unit=0,zoom=1,pan=0,tile=null,sprite={},art='',abits=[],apops=[],jolt=0,chain=0,chainAt=0,quietUntil=0,toastOff=0;
 if(!(prog.open>=1))prog={open:1,times:{}};
 const paint=(size,fn)=>{const c=document.createElement('canvas'),main=ctx;c.width=c.height=Math.ceil(size*unit);ctx=c.getContext('2d');ctx.scale(unit,unit);ctx.translate(size/2,size/2);fn();ctx=main;return c};
 // Lawn, fruit and trees are painted once per season and size, then stamped
@@ -775,8 +824,10 @@ function drawWorld(now,dt){
   if(!unit)return;
   prepare();ctx=wc.getContext('2d');
   zoom+=(1/(1+Math.min(.25,Math.max(0,me.len-14)*.0012))-zoom)*Math.min(1,dt/400);
-  const k=unit*zoom,dpr=W/wc.clientWidth,side=w.state==='menu'&&wc.clientWidth>=900?245*dpr:0;
-  let ox=W/2+side-me.x*k,oy=H/2-me.y*k;
+  const k=unit*zoom,dpr=W/wc.clientWidth,beside=['menu','ready'].includes(w.state)&&wc.clientWidth>=900?245*dpr:0;
+  pan=calm.matches||w.state==='menu'?beside:pan+(beside-pan)*Math.min(1,dt/180);
+  w.view=[W/2/k,H/2/k];
+  let ox=W/2+pan-me.x*k,oy=H/2-me.y*k;
   if(jolt>0){jolt-=dt;ox+=Math.sin(now/18)*jolt*k*.0008;oy+=Math.cos(now/15)*jolt*k*.0008}
   const x0=-ox/k,y0=-oy/k,x1=(W-ox)/k,y1=(H-oy)/k,seen=(x,y,m)=>x>x0-m&&x<x1+m&&y>y0-m&&y<y1+m;
   ctx.setTransform(1,0,0,1,0,0);
@@ -785,7 +836,11 @@ function drawWorld(now,dt){
   if(w.cfg.half)drawFence(w.cfg.half);
   for(const f of w.food)if(seen(f.x,f.y,1)){
     const grow=Math.min(1,(w.t-f.at)*3),bob=calm.matches?0:Math.sin(now/320+f.x*3)*.05,big={cherry:1.15,peach:2}[f.kind]||1.45;
-    if(f.kind==='peach'){ctx.fillStyle='#fff3b04d';ctx.beginPath();ctx.arc(f.x,f.y,.95+bob,0,TAU);ctx.fill()}
+    if(f.kind==='peach'){
+      const part=f.left===undefined?1:Math.max(0,f.left/peachTime(f.v)),hurry=f.left<2.5&&!calm.matches&&now%360<150;
+      ctx.fillStyle='#fff3b066';ctx.beginPath();ctx.arc(f.x,f.y,1.02,0,TAU);ctx.fill();ctx.lineCap='round';
+      for(const[wide,color]of[[.24,'#17332180'],[.15,hurry?'#e5322d':'#ffffff']]){ctx.lineWidth=wide;ctx.strokeStyle=color;ctx.beginPath();ctx.arc(f.x,f.y,1.02,-TAU/4,-TAU/4+TAU*part);ctx.stroke()}
+    }
     stamp(sprite[f.kind],f.x,f.y+bob,big*grow);
   }
   for(const s of w.snakes)if(s!==me&&seen(s.x,s.y,s.trail.length*SEG+2))drawCrawler(s,now);
@@ -798,6 +853,7 @@ function drawWorld(now,dt){
   ctx.setTransform(1,0,0,1,0,0);ctx.textAlign='center';ctx.lineJoin='round';
   const say=(s,x,y,px,alpha=1)=>{ctx.globalAlpha=alpha;ctx.font=`700 ${Math.round(px*dpr)}px system-ui,sans-serif`;ctx.lineWidth=px*dpr*.24;ctx.strokeStyle='#173321';ctx.strokeText(s,x,y);ctx.fillStyle='#fff';ctx.fillText(s,x,y);ctx.globalAlpha=1};
   for(const s of w.snakes)if(s!==me&&!s.dead&&seen(s.x,s.y,0))say(s.name,ox+s.x*k,oy+(s.y-girth(s)-.45)*k,13,.85);
+  for(const f of w.food)if(f.kind==='peach'&&seen(f.x,f.y,1))say(f.v,ox+f.x*k,oy+(f.y-1.3)*k,18);
   apops=apops.filter(p=>(p.life-=dt)>0);
   for(const p of apops)say(p.s,ox+p.x*k,oy+(p.y-.6-(calm.matches?0:(900-p.life)/900))*k,p.px,Math.min(1,p.life/300));
   const petal=PETAL[w.cfg.season];
@@ -808,7 +864,7 @@ function drawWorld(now,dt){
       ctx.beginPath();if(winter)ctx.arc(x,y,r,0,TAU);else ctx.ellipse(x,y,r*1.5,r*.8,now/900+i,0,TAU);ctx.fill();
     }
   }
-  if(w.state!=='menu'&&(w.cfg.rivals||w.cfg.half))radar(dpr,H);
+  if(!['menu','ready'].includes(w.state)&&(w.cfg.rivals||w.cfg.half))radar(dpr,H);
   if(stick?.on&&w.state==='playing'){ctx.strokeStyle='#ffffff99';ctx.lineWidth=3*dpr;ctx.beginPath();ctx.arc(stick.x*dpr,stick.y*dpr,46*dpr,0,TAU);ctx.stroke();dot((stick.x+Math.cos(stick.a)*30)*dpr,(stick.y+Math.sin(stick.a)*30)*dpr,18*dpr,'#ffffffb0')}
   ctx=main;
 }
@@ -843,9 +899,18 @@ function home(){
   $('ptip').textContent=c.tip;
 }
 function choose(n){if(n>=1&&n<=prog.open){pick=n;w.cfg.season=levelCfg(n).season;home()}}
+// The intro card. What can end the run is read from the level itself, so it is always right.
+function brief(){
+  const c=levelCfg(w.n),risks=[c.half&&'the fence',c.trees&&'a tree',c.rivals&&'another snake'].filter(Boolean);
+  $('btitle').textContent=`Level ${w.n}: ${c.name}`;
+  $('bgoal').textContent=`Score ${c.goal} points.`;
+  $('bnew').textContent=(c.year>1?`Year ${c.year}: a higher goal, more snakes and a faster pace. `:'')+c.news;
+  $('bavoid').textContent=`Your head hits ${risks.length>1?risks.slice(0,-1).join(', ')+' or '+risks.at(-1):risks[0]}.`;
+}
+function begin(){if(w.state==='ready'&&performance.now()>=quietUntil){w.state='playing';screens()}}
 function screens(){
   const s=w.state;
-  $('home').hidden=s!=='menu';$('hud').hidden=s==='menu';$('boost').hidden=s!=='playing';$('card').hidden=s==='menu'||s==='playing';
+  $('home').hidden=s!=='menu';$('brief').hidden=s!=='ready';if(s==='ready')brief();$('hud').hidden=s==='menu'||s==='ready';$('boost').hidden=s!=='playing';$('card').hidden=['menu','ready','playing'].includes(s);
   if(s!=='playing')$('toast').classList.add('off');
   $('asound').innerHTML=SOUND(set.sound);$('asound').setAttribute('aria-label',set.sound?'Sound on':'Sound off');
   $('lname').textContent=`Level ${w.n}: ${w.cfg.name}`;$('lpts').textContent=`${w.score} / ${w.cfg.goal}`;$('lbar').style.width=Math.min(100,w.score/w.cfg.goal*100)+'%';
@@ -858,13 +923,16 @@ function screens(){
   if(c)[$('cttl').textContent,$('cmsg').textContent,$('cnext').textContent,$('cgo').textContent]=c;
 }
 function letGo(){held.clear();mouse=stick=null;push.key=push.ptr=push.btn=false}
-function play(n){
-  pick=n;w=makeWorld(n);abits=[];apops=[];jolt=0;zoom=1;chain=0;letGo();screens();
-  $('tname').textContent=`Level ${n}: ${w.cfg.name}`;$('ttip').textContent=w.cfg.tip;$('toast').classList.remove('off');toastOff=3.5;
+// A new level opens with its intro card; trying again goes straight in
+function play(n,again){
+  pick=n;w=makeWorld(n);abits=[];apops=[];jolt=0;zoom=1;chain=0;letGo();
+  if(!again){w.state='ready';quietUntil=performance.now()+250}
+  screens();
+  if(again){$('tname').textContent=`Level ${n}: ${w.cfg.name}`;$('ttip').textContent=w.cfg.tip;$('toast').classList.remove('off');toastOff=3}
 }
 function levels(){w=makeWorld(4,Math.random,true);w.cfg.season=levelCfg(pick).season;abits=[];apops=[];jolt=0;letGo();home();screens()}
 function hold(){if(w.state==='playing'){w.state='paused';letGo()}else if(w.state==='paused')w.state='playing';screens()}
-function onward(){if(performance.now()<quietUntil)return;if(w.state==='paused')hold();else play(w.state==='clear'?w.n+1:w.n)}
+function onward(){if(performance.now()<quietUntil)return;if(w.state==='paused')hold();else if(w.state==='clear')play(w.n+1);else play(w.n,true)}
 function setMode(m){
   mode=m;$('adv').hidden=m!=='adv';$('scene').style.display=m==='adv'?'none':'';
   document.querySelector('main').hidden=m==='adv';
@@ -880,6 +948,7 @@ function react(e){
     beep([[e.v>=40?880:440*2**([0,2,4,7,9,12,14,16,19,21,24,26,28][chain]/12),0,.08],...(e.v>=40?[[1175,.08,.16]]:[])]);
     apops.push({x:e.x,y:e.y,s:'+'+e.v,life:900,px:e.v>=40?22:16});burst(e.x,e.y,e.v>=40?16:6,['#ffffff','#ffd84a']);
   }else if(e.t==='kill'){beep([[392,0,.1],[523,.08,.1],[784,.16,.2]]);apops.push({x:e.x,y:e.y,s:`${e.name} blocked +${CUTOFF}`,life:1600,px:18});burst(e.x,e.y,20,['#ffffff','#ffd84a','#ff9d8e'],.007)}
+  else if(e.t==='late')burst(e.x,e.y,8,['#ffb3a0','#ffffff'],.003);
   else if(e.t==='gone')burst(e.x,e.y,12,['#ffffff','#ffd9c9']);
   else if(e.t==='dead'){if(!demo){jolt=calm.matches?0:350;beep([[220,0,.18],[147,.14,.35]],'sawtooth');quietUntil=now+450}burst(e.x,e.y,18,['#ffffff','#7e89ad'])}
   else if(e.t==='clear'){
@@ -925,9 +994,9 @@ function advKey(e){
   if(e.code==='Space'&&s==='playing'){e.preventDefault();push.key=true;return}
   if(e.repeat)return;
   if(e.code==='ShiftLeft'||e.code==='ShiftRight')push.key=s==='playing';
-  else if(e.code==='KeyP'||e.code==='Escape'){if(s==='playing'||s==='paused')hold()}
+  else if(e.code==='KeyP'||e.code==='Escape'){if(s==='playing'||s==='paused')hold();else if(s==='ready'&&e.code==='Escape')levels()}
   else if(e.code==='KeyM')$('asound').click();
-  else if((e.code==='Space'||e.code==='Enter')&&!onButton){e.preventDefault();if(s==='menu')play(pick);else if(s!=='playing')onward()}
+  else if((e.code==='Space'||e.code==='Enter')&&!onButton){e.preventDefault();if(s==='menu')play(pick);else if(s==='ready')begin();else if(s!=='playing')onward()}
 }
 addEventListener('keyup',e=>{held.delete(e.code);if(['Space','ShiftLeft','ShiftRight'].includes(e.code))push.key=false});
 const fromHead=e=>{const b=wc.getBoundingClientRect();return[e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2]};
@@ -952,7 +1021,7 @@ $('boost').addEventListener('pointerdown',e=>{e.preventDefault();push.btn=true})
 for(const n of['pointerup','pointercancel','pointerleave'])$('boost').addEventListener(n,()=>push.btn=false);
 $('tiles').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.n)choose(+b.dataset.n)};
 $('yback').onclick=()=>choose(pick-12);$('ynext').onclick=()=>choose(Math.min(prog.open,pick+12));
-$('play').onclick=()=>play(pick);$('cgo').onclick=onward;$('cback').onclick=levels;$('apause').onclick=hold;
+$('play').onclick=()=>play(pick);$('bgo').onclick=begin;$('bback').onclick=levels;$('cgo').onclick=onward;$('cback').onclick=levels;$('apause').onclick=hold;
 $('asound').onclick=()=>{set.sound=!set.sound;save('snake.set',set);screens();beep([[587,0,.09]])};
 $('toclassic').onclick=()=>setMode('classic');$('toadv').onclick=()=>setMode('adv');
 function fitWorld(){
