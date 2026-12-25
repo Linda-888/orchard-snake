@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Orchard Snake</title>
-<meta name="claude:search" content="Orchard Snake is a snake game with levels, in the style of slither games. Steer a blue snake freely around an orchard with the mouse, arrow keys or touch, eat fruit to reach each level’s points goal, and from level 4 roam an endless map while rival snakes compete for fruit. Levels run through spring, summer, autumn and winter and get harder. A classic mode keeps the original grid snake on a wood-framed board with solid or open walls.">
+<meta name="claude:search" content="Orchard Snake is a snake game with levels, in the style of slither games. Steer a blue snake freely around an orchard with the mouse, arrow keys or touch, and tick off each level’s tasks: score points, eat certain fruit, take down rival snakes. From level 4 the map is endless. Levels run through spring, summer, autumn and winter, each faster than the last. Phones get on-screen arrows. A classic mode keeps the original grid snake on a wood-framed board with solid or open walls.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -72,7 +72,7 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 .pad button:active{background:var(--go);color:var(--goink)}
 .pad svg{width:26px;fill:currentColor}
 .pad [data-d=up]{grid-area:1/2}.pad [data-d=left]{grid-area:2/1}.pad [data-d=down]{grid-area:2/2}.pad [data-d=right]{grid-area:2/3}
-@media(pointer:coarse){.pad{display:grid}}
+.touch .pad{display:grid}
 @media(min-width:860px){
   main{--S:min(100vw - 390px,100dvh - 56px,780px);width:max-content;max-width:calc(100vw - 48px);grid-template:auto 1fr/var(--S) 300px;gap:18px 22px}
   .bed{grid-row:1/3}
@@ -108,7 +108,6 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:14px 0 16px}
 .facts dt{font-size:15px;line-height:1.5}
 .facts dd{font-size:16px;font-weight:400;line-height:1.45}
-.facts #bgoal{font-weight:700}
 .facts #bavoid{font-weight:600;color:light-dark(#b3261e,#ffa49b)}
 .menu.four{grid-template-columns:repeat(4,auto);justify-content:space-between;border-top:1.5px solid var(--line);padding-top:14px}
 .menu.four li{flex-wrap:nowrap;font-weight:700;font-size:16px;gap:6px}
@@ -118,13 +117,19 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 #years button{border:1.5px solid var(--line);width:52px;display:grid;place-items:center;padding:0}
 #years button:disabled{opacity:.35;cursor:default}
 #years svg{width:16px;fill:currentColor}
-.how span+span{display:none}
 #hud{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
-.goal{background:var(--card);border-radius:16px;padding:10px 16px 12px;width:min(340px,100%)}
-.goal div:first-child{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.goal span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.goal span+span{flex:none}
-.bar{height:10px;margin-top:7px;border-radius:5px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:5px;background:var(--go);transition:width .2s}
+.goal{background:var(--card);border-radius:16px;padding:10px 16px 12px;min-width:min(236px,100%);max-width:340px}
+.goal strong{display:block;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tasks{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.35}
+.tasks li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:8px;padding:2px 0}
+.tasks b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--soft)}
+.tasks svg{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--soft);fill:none;stroke:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.tasks .ok svg{background:light-dark(#2f8a3c,#7fd08a);box-shadow:none;stroke:var(--card);animation:tick .35s}
+.tasks .ok span{color:var(--soft)}
+@keyframes tick{40%{transform:scale(1.5)}}
+#brief .tasks{font-size:16px;font-weight:700}#brief .tasks b{display:none}
+#card .tasks{margin:12px 0;font-size:16px;text-align:left}
+#home>.row,#brief>.row{position:sticky;bottom:-22px;margin-bottom:-22px;padding:10px 0 22px;background:var(--card)}
 .icons{display:flex;gap:8px;pointer-events:auto}
 .icons button{width:48px;height:48px;padding:0;background:var(--card);display:grid;place-items:center;border-radius:14px}
 .icons svg{width:22px;fill:currentColor}
@@ -133,10 +138,18 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 #toast.off{opacity:0}
 #boost{position:absolute;right:20px;bottom:28px;width:92px;height:92px;border-radius:50%;background:var(--go);color:var(--goink);font-weight:700;touch-action:none;display:none}
 #boost:active{transform:scale(.94)}
-@media(pointer:coarse){#boost{display:block}.how span{display:none}.how span+span{display:inline}}
+#arrows{--k:min(58px,16vw);filter:drop-shadow(0 4px 0 #0000002e);position:absolute;left:14px;bottom:22px;display:none;grid:repeat(3,var(--k))/repeat(3,var(--k));touch-action:none}
+#arrows button{padding:0;min-height:0;display:grid;place-items:center;background:var(--card);opacity:.9;touch-action:none}
+#arrows button.on{background:var(--go);color:var(--goink);opacity:1}
+#arrows svg{width:26px;fill:currentColor}
+#arrows [data-d=up]{grid-area:1/2;border-radius:16px 16px 0 0}#arrows [data-d=left]{grid-area:2/1;border-radius:16px 0 0 16px}
+#arrows [data-d=right]{grid-area:2/3;border-radius:0 16px 16px 0}#arrows [data-d=down]{grid-area:3/2;border-radius:0 0 16px 16px}
+#arrows::after{content:"";grid-area:2/2;background:var(--card);opacity:.9}
+.touch #arrows:not([hidden]){display:grid}
+.touch #boost:not([hidden]){display:block}.taps,.touch .bykey{display:none}.touch .taps{display:inline}
 @media(min-width:900px){#home,#brief{left:44px;transform:translateY(-50%)}}
-@media(max-width:480px){.sheet{padding:18px}.facts{gap:8px 12px}.facts dt{font-size:14px;line-height:1.55}.facts dd{font-size:15px}.menu.four li{gap:3px}.menu.four canvas{width:30px;height:30px}.sheet h1{font-size:36px}.tiles{grid-template-rows:auto repeat(3,50px)}}
-@media(prefers-reduced-motion:reduce){.bar i,#toast{transition:none}}
+@media(max-width:480px){.goal{padding:8px 12px 9px;min-width:0}.goal .tasks{font-size:14px}#home>.row,#brief>.row{bottom:-18px;margin-bottom:-18px;padding-bottom:18px}.sheet{padding:18px}.facts{gap:8px 12px}.facts dt{font-size:14px;line-height:1.55}.facts dd{font-size:15px}.menu.four li{gap:3px}.menu.four canvas{width:30px;height:30px}.sheet h1{font-size:36px}.tiles{grid-template-rows:auto repeat(3,50px)}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}.tasks .ok svg{animation:none}}
 </style>
 </head>
 <body>
@@ -190,30 +203,37 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 <section id="adv" aria-label="Adventure">
   <canvas id="world" role="img" aria-label="Top view of the orchard, with your blue snake in the middle"></canvas>
   <div id="hud" hidden>
-    <div class="goal"><div><span id="lname">Level 1</span><span id="lpts">0 / 150</span></div><div class="bar"><i id="lbar"></i></div></div>
+    <div class="goal"><strong id="lname">Level 1</strong><ul class="tasks" id="ltasks"></ul></div>
     <div class="icons">
       <button id="asound" aria-label="Sound"></button>
       <button id="apause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
     </div>
   </div>
   <div id="toast" class="off" role="status"><strong id="tname"></strong><span id="ttip"></span></div>
+  <div id="arrows" role="group" aria-label="Steering" hidden>
+    <button data-d="up" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M12 5l9 13H3z"/></svg></button>
+    <button data-d="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M5 12l13-9v18z"/></svg></button>
+    <button data-d="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M19 12L6 21V3z"/></svg></button>
+    <button data-d="down" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M12 19L3 6h18z"/></svg></button>
+  </div>
   <button id="boost" hidden>Boost</button>
   <div id="home" class="sheet">
     <h1>Orchard Snake</h1>
-    <p>Score enough points to pass each level. The fence comes down at level 4, and the other snakes are hungry too.</p>
+    <p>Finish every task to pass a level. Each one is faster than the last, and from level 3 you share the orchard with other snakes.</p>
     <div id="years" hidden><button id="yback" aria-label="Earlier year"><svg viewBox="0 0 24 24"><path d="M5 12l13-9v18z"/></svg></button><strong id="yname"></strong><button id="ynext" aria-label="Later year"><svg viewBox="0 0 24 24"><path d="M19 12L6 21V3z"/></svg></button></div>
     <div class="tiles" id="tiles"></div>
     <div class="pick"><strong id="pname"></strong><p id="pinfo"></p><p id="ptip"></p></div>
-    <div class="row"><button class="main" id="play">Play</button><button id="toclassic">Classic mode</button><button id="install" aria-expanded="false" hidden>Install app</button></div>
+    <p class="how"><span class="bykey">Steer with the mouse or arrow keys. Hold Space or the mouse button to boost.</span><span class="taps">Tap the arrows to steer, or drag on the grass. Hold Boost to sprint.</span> Boosting burns length.</p>
     <p id="steps" role="status" hidden></p>
-    <p class="how"><span>Steer with the mouse or arrow keys. Hold Space or the mouse button to boost.</span><span>Drag anywhere to steer. Hold Boost to sprint.</span> Boosting burns length.</p>
+    <div class="row"><button class="main" id="play">Play</button><button id="toclassic">Classic mode</button><button id="install" aria-expanded="false" hidden>Install app</button></div>
   </div>
   <div id="brief" class="sheet" role="dialog" aria-labelledby="btitle" hidden>
     <strong id="btitle"></strong>
     <dl class="facts">
-      <dt>Goal</dt><dd id="bgoal"></dd>
+      <dt>Tasks</dt><dd><ul class="tasks" id="btasks"></ul></dd>
       <dt>New here</dt><dd id="bnew"></dd>
-      <dt>How to play</dt><dd class="how"><span>Point the mouse or use the arrow keys to turn. Hold Space or the mouse button to boost.</span><span>Drag anywhere to turn. Hold the Boost button to sprint.</span> Boosting makes you shorter.</dd>
+      <dt id="bsl">Speed</dt><dd id="bspeed"></dd>
+      <dt>How to play</dt><dd class="how"><span class="bykey">Point the mouse or use the arrow keys to turn. Hold Space or the mouse button to boost.</span><span class="taps">Tap the arrows to turn, or drag on the grass. Hold Boost to sprint.</span> Boosting makes you shorter. <span id="bhow">To take down a snake, cross in front of it so its head hits your body.</span></dd>
       <dt>You lose if</dt><dd><b id="bavoid"></b> Crossing your own tail is safe.</dd>
     </dl>
     <ul class="menu four">
@@ -224,7 +244,7 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
     </ul>
     <div class="row"><button class="main" id="bgo">Start</button><button id="bback">Levels</button></div>
   </div>
-  <div id="card" class="sheet" role="status" hidden><strong id="cttl"></strong><p id="cmsg"></p><p id="cnext"></p><div class="row"><button class="main" id="cgo"></button><button id="cback">Levels</button></div></div>
+  <div id="card" class="sheet" role="status" hidden><strong id="cttl"></strong><p id="cmsg"></p><ul class="tasks" id="ctasks"></ul><p id="cnext"></p><div class="row"><button class="main" id="cgo"></button><button id="cback">Levels</button></div></div>
 </section>
 <script>
 {
@@ -285,36 +305,48 @@ const SEASONS=['Spring','Summer','Autumn','Winter'];
 const NAMES=['Bramble','Pip','Nettle','Russet','Mulch','Thistle','Quince','Bracken','Damson','Twig','Burdock','Clover','Sorrel','Medlar','Hazel','Yarrow','Fennel','Sloe'];
 // half: distance from the centre to the fence, 0 for endless. aggr: how often rivals come after you.
 const LEVELS=[
-  {name:'Seedbed',goal:150,half:11,rivals:0,speed:4.8,aggr:0,trees:0,fruit:.026,tip:'Eat fruit to reach the goal. Keep off the fence.',
+  {name:'Seedbed',half:11,rivals:0,speed:4.8,aggr:0,trees:0,fruit:.026,tip:'Eat fruit to score. Keep off the fence.',
+    tasks:[['score',150]],
     news:'Eat fruit to score and grow. Peaches are worth the most, but they don’t wait: the number shows the score, and the bigger it is, the sooner the peach goes.'},
-  {name:'Young trees',goal:250,half:16,rivals:0,speed:5,aggr:0,trees:.6,fruit:.026,tip:'Trees are solid. Steer around them.',
+  {name:'Young trees',half:16,rivals:0,speed:5.1,aggr:0,trees:.6,fruit:.026,tip:'Trees are solid. Steer around them.',
+    tasks:[['score',200],['apple',6]],
     news:'Trees. They are solid, so steer around them.'},
-  {name:'New neighbours',goal:350,half:19,rivals:2,speed:5,aggr:0,trees:.35,fruit:.026,tip:'Other snakes live here. Don’t run into them; let them run into you.',
-    news:'Other snakes. If one runs into your body, it drops cherries and you get 25 points.'},
-  {name:'Through the gate',goal:450,half:0,rivals:4,speed:5.1,aggr:0,trees:.4,fruit:.025,tip:'The fence is gone. The orchard never ends.',
+  {name:'New neighbours',half:19,rivals:2,speed:5.4,aggr:0,trees:.35,fruit:.026,tip:'Cut in front of a snake so it runs into your body.',
+    tasks:[['score',250],['kill',1]],
+    news:'Other snakes. Make one run into your body and it is out: you get 25 points, and it drops cherries.'},
+  {name:'Through the gate',half:0,rivals:4,speed:5.7,aggr:0,trees:.4,fruit:.025,tip:'The fence is gone. The orchard never ends.',
+    tasks:[['score',300],['kill',1],['orange',8]],
     news:'No fence. The orchard goes on for ever, so explore. The round map shows who is near.'},
-  {name:'Long grass',goal:550,half:0,rivals:6,speed:5.2,aggr:.1,trees:.4,fruit:.025,tip:'Block a rival with your body, then eat what it drops.',
+  {name:'Long grass',half:0,rivals:6,speed:6,aggr:.1,trees:.4,fruit:.025,tip:'Turn away early when a snake comes for you.',
+    tasks:[['score',350],['kill',2]],
     news:'Hunters. Now and then a snake tries to cut across your path. Turn away early, or boost past it.'},
-  {name:'High summer',goal:700,half:0,rivals:7,speed:5.3,aggr:.2,trees:.45,fruit:.025,tip:'Some snakes now come after you.',
+  {name:'High summer',half:0,rivals:7,speed:6.3,aggr:.2,trees:.45,fruit:.025,tip:'Take the peaches first. They don’t wait.',
+    tasks:[['score',400],['kill',2],['peach',2]],
     news:'More hunters. Swing your body across a snake’s path to block it, then eat what it drops.'},
-  {name:'Windfall',goal:900,half:0,rivals:9,speed:5.4,aggr:.2,trees:.45,fruit:.036,tip:'Fruit everywhere, and everyone wants it.',
+  {name:'Windfall',half:0,rivals:9,speed:6.6,aggr:.2,trees:.45,fruit:.036,tip:'Fruit everywhere, and everyone wants it.',
+    tasks:[['score',500],['kill',3],['orange',12]],
     news:'Much more fruit on the ground, and more snakes racing you for it.'},
-  {name:'Crowded rows',goal:1000,half:0,rivals:11,speed:5.5,aggr:.3,trees:.6,fruit:.027,tip:'More trees, more snakes, less room.',
+  {name:'Crowded rows',half:0,rivals:11,speed:6.9,aggr:.3,trees:.6,fruit:.027,tip:'More trees, more snakes, less room.',
+    tasks:[['score',500],['kill',3],['len',60]],
     news:'Trees grow closer together. Look for the gap before you boost.'},
-  {name:'Last harvest',goal:1150,half:0,rivals:11,speed:5.7,aggr:.3,trees:.45,fruit:.03,tip:'Everyone is fattening up for winter.',
+  {name:'Last harvest',half:0,rivals:11,speed:7.2,aggr:.3,trees:.45,fruit:.03,tip:'Everyone is fattening up for winter.',
+    tasks:[['score',550],['kill',4],['peach',3]],
     news:'More than one snake can hunt you at the same time.'},
-  {name:'First frost',goal:1300,half:0,rivals:10,speed:6,aggr:.3,trees:.4,fruit:.028,tip:'Frozen ground. Everything moves faster.',
-    news:'Frozen ground. Every snake moves faster, you included, so turn earlier.'},
-  {name:'Bare branches',goal:1400,half:0,rivals:11,speed:6,aggr:.35,trees:.45,fruit:.017,tip:'Fruit is scarce. Rivals are worth more than apples.',
+  {name:'First frost',half:0,rivals:10,speed:7.6,aggr:.3,trees:.4,fruit:.028,tip:'Frozen ground. Turn earlier than you think.',
+    tasks:[['score',600],['kill',4],['apple',15]],
+    news:'Frozen ground, so everything slides along faster. Turn early.'},
+  {name:'Bare branches',half:0,rivals:11,speed:7.9,aggr:.35,trees:.45,fruit:.017,tip:'Fruit is scarce. Rivals are worth more than apples.',
+    tasks:[['score',600],['kill',5],['cherry',30]],
     news:'Fruit is scarce. Blocking snakes for their cherries pays better than searching.'},
-  {name:'Midwinter',goal:1600,half:0,rivals:14,speed:6.1,aggr:.4,trees:.4,fruit:.03,tip:'Hungry snakes everywhere, and a long way to go.',
+  {name:'Midwinter',half:0,rivals:14,speed:8.2,aggr:.4,trees:.4,fruit:.03,tip:'The fastest level, and the most crowded.',
+    tasks:[['score',800],['kill',6],['peach',3],['len',80]],
     news:'The biggest crowd of the year. Keep to the edge of it and pick up what others drop.'}
 ];
 // Past level 12 the year starts again, harder each time round
 function levelCfg(n){
   const i=(n-1)%12,y=Math.floor((n-1)/12),b=LEVELS[i];
-  return{...b,year:y+1,season:Math.floor(i/3),goal:Math.round(b.goal*(1+y*.35)/10)*10,half:b.half&&b.half+y*4,
-    rivals:Math.min(15,b.rivals+y*2),speed:b.speed*(1+Math.min(.3,y*.05)),aggr:Math.min(.95,b.aggr+y*.1),hunters:Math.min(3,(i<8?1:2)+(y>1))};
+  return{...b,year:y+1,season:Math.floor(i/3),tasks:b.tasks.map(([k,n])=>[k,k==='score'?Math.round(n*(1+Math.min(1,y*.2))/10)*10:Math.ceil(n*(1+Math.min(1,y*.2)))]),half:b.half&&b.half+y*4,
+    rivals:Math.min(15,b.rivals+y*2),sight:1.5+Math.min(.8,(n-1)*.06),speed:b.speed*(1+Math.min(.2,y*.05)),aggr:Math.min(.95,b.aggr+y*.1),hunters:Math.min(3,(i<8?1:2)+(y>1))};
 }
 const near0=a=>Math.atan2(Math.sin(a),Math.cos(a)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const girth=s=>.4+Math.min(.42,Math.max(0,s.len-14)*.0015);
@@ -338,8 +370,8 @@ function makeSnake(w,x,y,a,len,ai){
 }
 function makeWorld(n,rnd=Math.random,demo=false){
   const cfg=levelCfg(n);
-  if(demo)Object.assign(cfg,{half:0,rivals:9,goal:1e9,trees:.45,aggr:0,fruit:.04});
-  const w={n,cfg,t:0,score:0,kills:0,state:demo?'menu':'playing',why:'',snakes:[],food:[],wait:0,nid:0,ev:[],view:[14,9]};
+  if(demo)Object.assign(cfg,{half:0,rivals:9,speed:5.2,tasks:[['score',1e9]],trees:.45,aggr:0,fruit:.04});
+  const w={n,cfg,t:0,score:0,kills:0,ate:{},done:cfg.tasks.map(()=>false),state:demo?'menu':'playing',why:'',snakes:[],food:[],wait:0,nid:0,ev:[],view:[14,9]};
   const me=makeSnake(w,0,0,0,14,demo);me.look=-1;me.name='You';
   for(let i=1;i<=14;i++)me.trail.push([-i*SEG,0]);
   w.snakes.push(me);
@@ -383,9 +415,11 @@ function addRival(w,rnd,first){
     w.snakes.push(makeSnake(w,x,y,h?Math.atan2(-y,-x):rnd()*Math.PI*2,14+rnd()*Math.min(90,10+w.n*5),true));return;
   }
 }
+// Turning speeds up with the level, but less than the snake does, so faster levels need earlier turns
+const turning=(w,s)=>4.7*Math.sqrt(w.cfg.speed/4.8)/(1+(girth(s)-.4)*1.4);
 function think(w,s,rnd){
-  const me=w.snakes[0],reach=6,R=girth(s);
-  s.think=.09+rnd()*.12;s.mood-=.15;
+  const me=w.snakes[0],reach=Math.max(6,w.cfg.speed),R=girth(s);
+  s.think=(.09+rnd()*.12)*5/Math.max(5,w.cfg.speed);s.mood-=.15;
   if(s.mood<=0){s.mood=2+rnd()*4;s.hunt=false;s.hunt=w.t>8&&rnd()<w.cfg.aggr&&w.snakes.filter(o=>o.hunt).length<w.cfg.hunters;s.wander=(rnd()-.5)*1.6}
   let want=s.a+s.wander*.3,fast=false;
   const far=s===me?0:dist(s,me);
@@ -400,12 +434,13 @@ function think(w,s,rnd){
   const pts=[],trees=treesNear(w,s.x,s.y,reach+2),h=w.cfg.half;
   for(const o of w.snakes){
     if(o===s||o.dead||dist(o,s)>o.trail.length*SEG+reach+3)continue;
-    const r=girth(o)+R+.2,add=(x,y)=>{if(Math.abs(x-s.x)<reach+1&&Math.abs(y-s.y)<reach+1)pts.push(x,y,r)};
+    // Rivals see each other from afar but notice the player late, or nobody could ever take one down
+    const r=girth(o)+R+.2,far=o===me?w.cfg.sight:reach+1,add=(x,y)=>{if(Math.abs(x-s.x)<far&&Math.abs(y-s.y)<far)pts.push(x,y,r)};
     for(let k=0;k<4;k++)add(o.x+Math.cos(o.a)*k*.8,o.y+Math.sin(o.a)*k*.8);
     for(const p of o.trail)add(p[0],p[1]);
   }
   // Follow the curve the snake would really take towards angle a, and see how far it gets
-  const v=w.cfg.speed*(s.fast?1.75:1),turn=4.7/(1+(R-.4)*1.4),hop=.62/v;
+  const v=w.cfg.speed*(s.fast?1.75:1),turn=turning(w,s),hop=.62/v;
   const room=a=>{
     let x=s.x,y=s.y,at=s.a;
     for(let d=.62;d<=reach;d+=.62){
@@ -424,7 +459,7 @@ function think(w,s,rnd){
   s.boost=fast&&low<3;
 }
 function moveSnake(w,s,dt){
-  const turn=4.7/(1+(girth(s)-.4)*1.4)*dt;
+  const turn=turning(w,s)*dt;
   s.a=near0(s.a+Math.max(-turn,Math.min(turn,near0(s.aim-s.a))));
   const fast=s.boost&&s.len>12,v=w.cfg.speed*(fast?1.75:1)*(s.ai&&s.id?.92:1);
   s.fast=fast;if(fast)s.len=Math.max(12,s.len-2.4*dt);
@@ -452,6 +487,12 @@ function fell(w,s,c,rnd){
   else if(c.by===me){w.kills++;w.score+=CUTOFF;w.ev.push({t:'kill',x:s.x,y:s.y,name:s.name})}
   else w.ev.push({t:'gone',x:s.x,y:s.y});
 }
+// How far along a task is. Once ticked it stays ticked, even if boosting makes you shorter again.
+const progress=(w,k)=>k==='score'?w.score:k==='kill'?w.kills:k==='len'?Math.floor(w.snakes[0].len):w.ate[k]||0;
+function markTasks(w){
+  w.cfg.tasks.forEach(([k,n],i)=>{if(!w.done[i]&&progress(w,k)>=n){w.done[i]=true;w.ev.push({t:'task',i})}});
+  return w.done.every(Boolean);
+}
 function tickWorld(w,dt,rnd=Math.random){
   if(w.state!=='playing'&&w.state!=='menu')return;
   const me=w.snakes[0];w.t+=dt;
@@ -468,7 +509,7 @@ function tickWorld(w,dt,rnd=Math.random){
       const d=dist(f,s),R=girth(s);
       if(d<R+.35){
         s.len=Math.min(s===me?420:140,s.len+f.v*GROW);
-        if(s===me){w.score+=f.v;w.ev.push({t:'eat',x:f.x,y:f.y,v:f.v})}
+        if(s===me){w.score+=f.v;w.ate[f.kind]=(w.ate[f.kind]||0)+1;w.ev.push({t:'eat',x:f.x,y:f.y,v:f.v})}
         return false;
       }
       if(d<R+1){f.x+=(s.x-f.x)/d*7*dt;f.y+=(s.y-f.y)/d*7*dt;break}
@@ -476,13 +517,13 @@ function tickWorld(w,dt,rnd=Math.random){
     return w.cfg.half>0||dist(f,me)<FAR+3;
   });
   const down=[];
-  if(w.score<w.cfg.goal){
+  if(!markTasks(w)){
     // For the first moments other snakes can't hurt you; fences and trees always can
     for(const s of w.snakes){const c=crash(w,s);if(c&&(s!==me||w.t>GRACE||c.why!=='snake'))down.push([s,c])}
     for(const[s,c]of down)fell(w,s,c,rnd);
   }
   w.snakes=w.snakes.filter(s=>s===me||!s.dead&&(w.cfg.half||dist(s,me)<48));
-  if(!me.dead&&w.score>=w.cfg.goal){w.state='clear';w.ev.push({t:'clear'});return}
+  if(!me.dead&&markTasks(w)){w.state='clear';w.ev.push({t:'clear'});return}
   if(me.dead)return;
   for(let i=0;i<3&&w.food.length<foodGoal(w);i++)addFruit(w,rnd,false);
   if(w.snakes.length-1<w.cfg.rivals&&(w.wait-=dt)<=0){w.wait=1.5;addRival(w,rnd,false)}
@@ -661,7 +702,7 @@ function show(){
   $('note').textContent=g.speed!==set.speed||g.wrap!==set.wrap?'New settings apply next game. Restart to use them now.':'';
   const o={
     ready:['Hungry snake',g.wrap==='wall'?'Press an arrow to set off. Don’t hit the fence or yourself.':'Press an arrow to set off. You can pass through the fence, but don’t bite yourself.','Start game'],
-    paused:['Paused',`Score ${g.score}. ${touch.matches?'Tap the button':'Press Space'} to resume.`,'Resume'],
+    paused:['Paused',`Score ${g.score}. ${fingers()?'Tap the button':'Press Space'} to resume.`,'Resume'],
     dead:[record?'New best!':WHY[g.why],`${record?WHY[g.why]+'. ':''}Score ${g.score}, length ${g.body.length}.`,'Play again'],
     won:['You filled the orchard!',`Nothing left to eat. Score ${g.score}.`,'Play again']
   }[g.state];
@@ -823,7 +864,7 @@ function drawWorld(now,dt){
   const W=wc.width,H=wc.height,me=w.snakes[0],main=ctx;
   if(!unit)return;
   prepare();ctx=wc.getContext('2d');
-  zoom+=(1/(1+Math.min(.25,Math.max(0,me.len-14)*.0012))-zoom)*Math.min(1,dt/400);
+  zoom+=((4.8/w.cfg.speed)**.25/(1+Math.min(.25,Math.max(0,me.len-14)*.0012))-zoom)*Math.min(1,dt/400);
   const k=unit*zoom,dpr=W/wc.clientWidth,beside=['menu','ready'].includes(w.state)&&wc.clientWidth>=900?245*dpr:0;
   pan=calm.matches||w.state==='menu'?beside:pan+(beside-pan)*Math.min(1,dt/180);
   w.view=[W/2/k,H/2/k];
@@ -869,7 +910,7 @@ function drawWorld(now,dt){
   ctx=main;
 }
 function radar(dpr,H){
-  const R=50*dpr,x=R+16*dpr,y=H-R-16*dpr,me=w.snakes[0],q=R/36;
+  const top=fingers(),R=(top?42:50)*dpr,x=top?wc.width-R-14*dpr:R+16*dpr,y=top?R+74*dpr:H-R-16*dpr,me=w.snakes[0],q=R/36;
   ctx.save();ctx.fillStyle='#10241ae6';ctx.beginPath();ctx.arc(x,y,R,0,TAU);ctx.fill();ctx.clip();
   if(w.cfg.half){ctx.strokeStyle='#e0a066';ctx.lineWidth=2*dpr;ctx.strokeRect(x+(-w.cfg.half-me.x)*q,y+(-w.cfg.half-me.y)*q,w.cfg.half*2*q,w.cfg.half*2*q)}
   for(const f of w.food)if(f.kind==='peach')dot(x+(f.x-me.x)*q,y+(f.y-me.y)*q,2.5*dpr,'#ffb3a0');
@@ -895,34 +936,48 @@ function home(){
     return n>prog.open?`<button disabled aria-label="Level ${n}, locked">${LOCK}</button>`:`<button data-n="${n}" aria-pressed="${n===pick}" aria-label="Level ${n}" style="background:${LAWN[i][0]}">${n}${t?`<small>${clock(+t)}</small>`:''}</button>`;
   }).join('')).join('');
   $('pname').textContent=`Level ${pick}: ${c.name}`;
-  $('pinfo').textContent=`${c.goal} points to pass, ${c.half?'fenced':'endless'}, ${c.rivals?c.rivals+' rivals':'no rivals'}.`+(prog.times[pick]?` Best time ${clock(+prog.times[pick])}.`:'');
+  $('pinfo').textContent=`${many(c.tasks.length,'1 task','tasks')}, ${c.half?'fenced':'endless'}, ${c.rivals?c.rivals+' rivals':'no rivals'}, ${pace(c)}× speed.`+(prog.times[pick]?` Best time ${clock(+prog.times[pick])}.`:'');
   $('ptip').textContent=c.tip;
 }
 function choose(n){if(n>=1&&n<=prog.open){pick=n;w.cfg.season=levelCfg(n).season;home()}}
+const pace=c=>(c.speed/LEVELS[0].speed).toFixed(1);
+const many=(n,one,more)=>n===1?one:n+' '+more;
+const TASK={score:n=>`Score ${n} points`,kill:n=>'Take down '+many(n,'a snake','snakes'),len:n=>`Grow to length ${n}`,
+  apple:n=>'Eat '+many(n,'an apple','apples'),orange:n=>'Eat '+many(n,'an orange','oranges'),cherry:n=>'Eat '+many(n,'a cherry','cherries'),peach:n=>'Eat '+many(n,'a peach','peaches')};
+// Rows are built once and then only updated, so a tick animates once
+function checklist(id){
+  const el=$(id),t=w.cfg.tasks,key=JSON.stringify(t);
+  if(el.dataset.key!==key){el.dataset.key=key;el.innerHTML=t.map(([k,n])=>`<li><svg viewBox="0 0 24 24" role="img"><path d="M6.5 12.5l4 4 7-8"/></svg><span>${TASK[k](n)}</span><b></b></li>`).join('')}
+  t.forEach(([k,n],i)=>{
+    const li=el.children[i],ok=w.done[i];li.classList.toggle('ok',ok);
+    li.children[0].setAttribute('aria-label',ok?'Done':'To do');li.children[2].textContent=`${ok?n:Math.min(n,progress(w,k))} / ${n}`;
+  });
+}
 // The intro card. What can end the run is read from the level itself, so it is always right.
 function brief(){
   const c=levelCfg(w.n),risks=[c.half&&'the fence',c.trees&&'a tree',c.rivals&&'another snake'].filter(Boolean);
   $('btitle').textContent=`Level ${w.n}: ${c.name}`;
-  $('bgoal').textContent=`Score ${c.goal} points.`;
-  $('bnew').textContent=(c.year>1?`Year ${c.year}: a higher goal, more snakes and a faster pace. `:'')+c.news;
+  checklist('btasks');$('bhow').hidden=!c.tasks.some(t=>t[0]==='kill');
+  $('bsl').hidden=$('bspeed').hidden=w.n===1;$('bspeed').textContent=`${pace(c)}× as fast as level 1.`;
+  $('bnew').textContent=(c.year>1?`Year ${c.year}: longer tasks, more snakes and a faster pace. `:'')+c.news;
   $('bavoid').textContent=`Your head hits ${risks.length>1?risks.slice(0,-1).join(', ')+' or '+risks.at(-1):risks[0]}.`;
 }
 function begin(){if(w.state==='ready'&&performance.now()>=quietUntil){w.state='playing';screens()}}
 function screens(){
   const s=w.state;
-  $('home').hidden=s!=='menu';$('brief').hidden=s!=='ready';if(s==='ready')brief();$('hud').hidden=s==='menu'||s==='ready';$('boost').hidden=s!=='playing';$('card').hidden=['menu','ready','playing'].includes(s);
+  $('home').hidden=s!=='menu';$('brief').hidden=s!=='ready';if(s==='ready')brief();$('hud').hidden=s==='menu'||s==='ready';$('boost').hidden=$('arrows').hidden=s!=='playing';$('card').hidden=['menu','ready','playing'].includes(s);
   if(s!=='playing')$('toast').classList.add('off');
   $('asound').innerHTML=SOUND(set.sound);$('asound').setAttribute('aria-label',set.sound?'Sound on':'Sound off');
-  $('lname').textContent=`Level ${w.n}: ${w.cfg.name}`;$('lpts').textContent=`${w.score} / ${w.cfg.goal}`;$('lbar').style.width=Math.min(100,w.score/w.cfg.goal*100)+'%';
-  const next=levelCfg(w.n+1),short=w.cfg.goal-w.score;
+  $('lname').textContent=`Level ${w.n}: ${w.cfg.name}`;checklist('ltasks');if(!['menu','ready','playing'].includes(s))checklist('ctasks');
+  const next=levelCfg(w.n+1),all=w.done.length,did=w.done.filter(Boolean).length;
   const c={
-    paused:['Paused',`${short} more points to pass.`,'','Resume'],
-    dead:[w.why==='snake'?`You ran into ${w.by}`:WHERE[w.why],`${w.score} of ${w.cfg.goal} points after ${clock(w.t)}.`,w.cfg.tip,'Try again'],
-    clear:[w.n%12?`Level ${w.n} passed!`:'A full year in the orchard!',`${w.score} points in ${clock(w.t)}.${w.kills?` ${w.kills} ${w.kills===1?'rival':'rivals'} blocked.`:''}${w.fresh?' New best time.':''}`,w.n%12?`Next: ${next.name}. ${next.tip}`:`Year ${next.year} starts now: higher goals, faster and more crowded.`,'Next level']
+    paused:['Paused',`${many(all-did,'1 task','tasks')} to go.`,'','Resume'],
+    dead:[w.why==='snake'?`You ran into ${w.by}`:WHERE[w.why],`${w.score} points, ${did} of ${many(all,'1 task','tasks')} done in ${clock(w.t)}.`,w.cfg.tip,'Try again'],
+    clear:[w.n%12?`Level ${w.n} passed!`:'A full year in the orchard!',`${w.score} points in ${clock(w.t)}.${w.fresh?' New best time.':''}`,w.n%12?`Next: ${next.name}. ${next.tip}`:`Year ${next.year} starts now: longer tasks, faster and more crowded.`,'Next level']
   }[s];
   if(c)[$('cttl').textContent,$('cmsg').textContent,$('cnext').textContent,$('cgo').textContent]=c;
 }
-function letGo(){held.clear();mouse=stick=null;push.key=push.ptr=push.btn=false}
+function letGo(){held.clear();mouse=stick=thumb=null;aimPad(null);push.key=push.ptr=push.btn=false}
 // A new level opens with its intro card; trying again goes straight in
 function play(n,again){
   pick=n;w=makeWorld(n);abits=[];apops=[];jolt=0;zoom=1;chain=0;letGo();
@@ -947,7 +1002,8 @@ function react(e){
     chain=now-chainAt<900?Math.min(12,chain+1):0;chainAt=now;
     beep([[e.v>=40?880:440*2**([0,2,4,7,9,12,14,16,19,21,24,26,28][chain]/12),0,.08],...(e.v>=40?[[1175,.08,.16]]:[])]);
     apops.push({x:e.x,y:e.y,s:'+'+e.v,life:900,px:e.v>=40?22:16});burst(e.x,e.y,e.v>=40?16:6,['#ffffff','#ffd84a']);
-  }else if(e.t==='kill'){beep([[392,0,.1],[523,.08,.1],[784,.16,.2]]);apops.push({x:e.x,y:e.y,s:`${e.name} blocked +${CUTOFF}`,life:1600,px:18});burst(e.x,e.y,20,['#ffffff','#ffd84a','#ff9d8e'],.007)}
+  }else if(e.t==='kill'){beep([[392,0,.1],[523,.08,.1],[784,.16,.2]]);apops.push({x:e.x,y:e.y,s:`${e.name} is out! +${CUTOFF}`,life:1600,px:18});burst(e.x,e.y,20,['#ffffff','#ffd84a','#ff9d8e'],.007)}
+  else if(e.t==='task'){if(w.state==='playing'){const m=w.snakes[0];beep([[784,0,.1],[988,.09,.1],[1319,.18,.22]]);apops.push({x:m.x,y:m.y-1.2-apops.filter(p=>p.task).length*1.1,task:true,s:'✓ '+TASK[w.cfg.tasks[e.i][0]](w.cfg.tasks[e.i][1]),life:1900,px:20})}}
   else if(e.t==='late')burst(e.x,e.y,8,['#ffb3a0','#ffffff'],.003);
   else if(e.t==='gone')burst(e.x,e.y,12,['#ffffff','#ffd9c9']);
   else if(e.t==='dead'){if(!demo){jolt=calm.matches?0:350;beep([[220,0,.18],[147,.14,.35]],'sawtooth');quietUntil=now+450}burst(e.x,e.y,18,['#ffffff','#7e89ad'])}
@@ -975,11 +1031,34 @@ function advFrame(now,dt){
 
 // ---------- Adventure: input ----------
 const held=new Set,push={key:false,ptr:false,btn:false};
-let mouse=null,stick=null;
+let mouse=null,stick=null,thumb=null,way=null;
+// Show the on-screen controls on phones and tablets, and on any other screen once it is touched
+const fingers=()=>document.documentElement.classList.contains('touch');
+function useTouch(){if(!fingers()){document.documentElement.classList.add('touch');dispatchEvent(new Event('resize'))}}
+if(touch.matches)document.documentElement.classList.add('touch');
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')useTouch()},true);
+// Arrow pad: a tap picks one of four ways; sliding the thumb also reaches the diagonals
+function aimPad(a){
+  way=a;mouse=null;
+  for(const b of $('arrows').children){const d=DIRS[b.dataset.d];b.classList.toggle('on',a!==null&&d[0]*Math.cos(a)+d[1]*Math.sin(a)>.5)}
+}
+function padAt(e,tap){
+  const b=$('arrows').getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
+  if(Math.hypot(x,y)<b.width*.1)return;
+  const a=Math.atan2(y,x),near=Math.round(a/(TAU/4))*TAU/4,off=a-near;
+  aimPad(tap||Math.abs(off)<.5?near:near+Math.sign(off)*TAU/8);
+}
+$('arrows').addEventListener('pointerdown',e=>{
+  if(w.state!=='playing'||thumb!==null)return;
+  e.preventDefault();thumb=e.pointerId;try{$('arrows').setPointerCapture(thumb)}catch{}padAt(e,true);
+});
+$('arrows').addEventListener('pointermove',e=>{if(e.pointerId===thumb)padAt(e)});
+for(const n of['pointerup','pointercancel'])$('arrows').addEventListener(n,e=>{if(e.pointerId===thumb){thumb=null;steerMe();aimPad(null)}});
+$('arrows').addEventListener('click',e=>{const b=e.target.closest('button');if(!e.detail&&b&&w.state==='playing'){const d=DIRS[b.dataset.d];w.snakes[0].aim=Math.atan2(d[1],d[0])}});
 function steerMe(){
   const me=w.snakes[0];let x=0,y=0;
   for(const c of held){const d=DIRS[KEYS[c]];x+=d[0];y+=d[1]}
-  if(x||y)me.aim=Math.atan2(y,x);else if(stick?.on)me.aim=stick.a;else if(mouse!==null)me.aim=mouse;
+  if(x||y)me.aim=Math.atan2(y,x);else if(way!==null)me.aim=way;else if(stick?.on)me.aim=stick.a;else if(mouse!==null)me.aim=mouse;
   me.boost=push.key||push.ptr||push.btn;
 }
 function advKey(e){
@@ -1052,7 +1131,7 @@ if(window.top===window&&'serviceWorker'in navigator&&/^http/.test(location.proto
   $('install').onclick=async()=>{
     // Chrome and Edge can show their own install window; if that fails, show the steps instead
     if(offer){const o=offer;offer=null;try{await o.prompt();return}catch{}}
-    const open=$('steps').hidden;$('steps').textContent=steps();$('steps').hidden=!open;$('install').setAttribute('aria-expanded',open);
+    const open=$('steps').hidden;$('steps').textContent=steps();$('steps').hidden=!open;$('home').scrollTop=1e4;$('install').setAttribute('aria-expanded',open);
     if(open)$('steps').scrollIntoView({block:'nearest'});
   };
 }
@@ -1064,7 +1143,7 @@ const hot=window.claude?.hot;
 function boot(d){
   if(d?.g?.body){g=d.g;acc=d.acc||0;if(g.state==='playing')g.state='paused';ang=Math.atan2(g.dir[1],g.dir[0])}
   pick=prog.open;
-  if(d?.w?.snakes?.length){w=d.w;if(w.state==='playing')w.state='paused';pick=w.n;home();screens()}else levels();
+  if(d?.w?.snakes?.length&&d.w.done){w=d.w;if(w.state==='playing')w.state='paused';pick=w.n;home();screens()}else levels();
   if(d?.mode==='classic')setMode('classic');
   fit();fitWorld();rw.observe(wc);ro.observe(cv);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});night.addEventListener('change',mow);
   menu();show();requestAnimationFrame(frame);
