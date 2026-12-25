@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Orchard Snake</title>
-<meta name="claude:search" content="Orchard Snake is a snake game with levels, in the style of slither games. Steer a blue snake freely around an orchard with the mouse, arrow keys or touch, and tick off each level’s tasks: score points, eat certain fruit, take down rival snakes. From level 4 the map is endless. Levels run through spring, summer, autumn and winter, each faster than the last. Phones get on-screen arrows. A classic mode keeps the original grid snake on a wood-framed board with solid or open walls.">
+<meta name="claude:search" content="Orchard Snake is a snake game with levels, in the style of slither games. Steer a blue snake freely around an orchard with the mouse, arrow keys or touch, and tick off each level’s tasks: score points, eat certain fruit, take down rival snakes. From level 4 the map is endless. Levels run through spring, summer, autumn and winter, each faster than the last. On-screen arrows steer with a click or a tap. A classic mode keeps the original grid snake on a wood-framed board with solid or open walls.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -64,25 +64,23 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 .menu li{display:flex;flex-wrap:wrap;align-items:center;align-content:start;gap:2px 8px;font-size:14px;line-height:1.3}
 .menu canvas{width:36px;height:36px;border-radius:0;box-shadow:none;touch-action:auto}
 .menu b{display:block;font-size:13px;font-weight:400;color:var(--soft)}
-.keys{display:none;margin:0;font-size:14px;grid-template-columns:auto 1fr;gap:4px 18px}
-.keys span:nth-child(odd){color:var(--soft)}
+.keys{display:none;margin:0;font-size:14px;color:var(--soft)}
 #note:empty{display:none}
-.pad{display:none;justify-content:center;gap:8px;grid-template:repeat(2,60px)/repeat(3,76px)}
-.pad button{background:var(--card);display:grid;place-items:center;border-radius:16px;touch-action:none}
-.pad button:active{background:var(--go);color:var(--goink)}
+.pad{display:grid;justify-content:center;gap:8px;grid-template:repeat(2,60px)/repeat(3,76px)}
+.pad button{background:var(--go);color:var(--goink);display:grid;place-items:center;border-radius:16px;touch-action:none}
+.pad button:active{background:#ffd84a;color:#173321}
 .pad svg{width:26px;fill:currentColor}
 .pad [data-d=up]{grid-area:1/2}.pad [data-d=left]{grid-area:2/1}.pad [data-d=down]{grid-area:2/2}.pad [data-d=right]{grid-area:2/3}
-.touch .pad{display:grid}
 @media(min-width:860px){
-  main{--S:min(100vw - 390px,100dvh - 56px,780px);width:max-content;max-width:calc(100vw - 48px);grid-template:auto 1fr/var(--S) 300px;gap:18px 22px}
-  .bed{grid-row:1/3}
-  header{display:block;padding:22px}
-  h1{font-size:44px;margin-bottom:18px}
-  dl{justify-content:space-between}dd{font-size:32px}
-  .opts{grid-template-columns:minmax(0,1fr);align-content:space-between;padding:20px 22px;gap:16px}
+  main{--S:min(100vw - 390px,100dvh - 56px,780px);width:max-content;max-width:calc(100vw - 48px);grid-template:auto 1fr auto/var(--S) 300px;gap:14px 22px}
+  .bed{grid-area:1/1/4/2}
+  header{grid-area:1/2;display:block;padding:18px 22px}
+  main h1{font-size:36px;white-space:nowrap;margin-bottom:12px}
+  dl{justify-content:space-between}dd{font-size:28px}
+  .opts{grid-area:2/2;grid-template-columns:minmax(0,1fr);align-content:space-between;padding:16px 22px;gap:12px}
   .menu{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px}.menu li{flex-wrap:nowrap}
-  .keys{display:grid}
-  .pad{grid-column:2}
+  .keys{display:block}
+  .pad{grid-area:3/2;grid-template:repeat(2,50px)/repeat(3,68px)}
 }
 @media(max-width:420px){h1{font-size:23px}header{column-gap:12px}dl{gap:14px}dd{font-size:22px}header,.opts{padding:12px 14px}}
 [hidden]{display:none!important}
@@ -136,18 +134,16 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 #toast{position:absolute;left:50%;top:21%;transform:translate(-50%,-50%);width:max-content;max-width:min(440px,100vw - 32px);text-align:center;background:var(--card);border-radius:18px;padding:12px 22px 14px;pointer-events:none;transition:opacity .4s}
 #toast strong{display:block;font:400 24px/1.2 "Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
 #toast.off{opacity:0}
-#boost{position:absolute;right:20px;bottom:28px;width:92px;height:92px;border-radius:50%;background:var(--go);color:var(--goink);font-weight:700;touch-action:none;display:none}
+#boost{position:absolute;right:20px;bottom:28px;width:92px;height:92px;border-radius:50%;background:var(--go);color:var(--goink);font-weight:700;touch-action:none}
 #boost:active{transform:scale(.94)}
-#arrows{--k:min(58px,16vw);filter:drop-shadow(0 4px 0 #0000002e);position:absolute;left:14px;bottom:22px;display:none;grid:repeat(3,var(--k))/repeat(3,var(--k));touch-action:none}
-#arrows button{padding:0;min-height:0;display:grid;place-items:center;background:var(--card);opacity:.9;touch-action:none}
-#arrows button.on{background:var(--go);color:var(--goink);opacity:1}
+#arrows{--k:min(58px,16vw);filter:drop-shadow(0 4px 0 #0000002e);position:absolute;left:14px;bottom:22px;display:grid;grid:repeat(3,var(--k))/repeat(3,var(--k));touch-action:none}
+#arrows button{padding:0;min-height:0;display:grid;place-items:center;background:var(--go);color:var(--goink);touch-action:none}
+#arrows button.on{background:#ffd84a;color:#173321}
 #arrows svg{width:26px;fill:currentColor}
 #arrows [data-d=up]{grid-area:1/2;border-radius:16px 16px 0 0}#arrows [data-d=left]{grid-area:2/1;border-radius:16px 0 0 16px}
 #arrows [data-d=right]{grid-area:2/3;border-radius:0 16px 16px 0}#arrows [data-d=down]{grid-area:3/2;border-radius:0 0 16px 16px}
-#arrows::after{content:"";grid-area:2/2;background:var(--card);opacity:.9}
-.touch #arrows:not([hidden]){display:grid}
-.touch #boost:not([hidden]){display:block}.taps,.touch .bykey{display:none}.touch .taps{display:inline}
-@media(min-width:900px){#home,#brief{left:44px;transform:translateY(-50%)}}
+#arrows::after{content:"";grid-area:2/2;background:var(--go)}
+@media(min-width:900px){#arrows{--k:64px;left:20px}#home,#brief{left:44px;transform:translateY(-50%)}}
 @media(max-width:480px){.goal{padding:8px 12px 9px;min-width:0}.goal .tasks{font-size:14px}#home>.row,#brief>.row{bottom:-18px;margin-bottom:-18px;padding-bottom:18px}.sheet{padding:18px}.facts{gap:8px 12px}.facts dt{font-size:14px;line-height:1.55}.facts dd{font-size:15px}.menu.four li{gap:3px}.menu.four canvas{width:30px;height:30px}.sheet h1{font-size:36px}.tiles{grid-template-rows:auto repeat(3,50px)}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}.tasks .ok svg{animation:none}}
 </style>
@@ -197,7 +193,7 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
       <li><canvas data-f="cherry" width="96" height="96"></canvas><span>Cherry<b>5 points</b></span></li>
       <li><canvas data-f="peach" width="96" height="96"></canvas><span>Timed peach<b>40 to 60</b></span></li>
     </ul>
-    <p class="keys"><span>Steer</span><span>Arrow keys or WASD</span><span>Pause</span><span>Space</span><span>Restart</span><span>R</span><span>Mute</span><span>M</span></p>
+    <p class="keys">Space pauses, R restarts, M mutes.</p>
   </section>
 </main>
 <section id="adv" aria-label="Adventure">
@@ -223,7 +219,7 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
     <div id="years" hidden><button id="yback" aria-label="Earlier year"><svg viewBox="0 0 24 24"><path d="M5 12l13-9v18z"/></svg></button><strong id="yname"></strong><button id="ynext" aria-label="Later year"><svg viewBox="0 0 24 24"><path d="M19 12L6 21V3z"/></svg></button></div>
     <div class="tiles" id="tiles"></div>
     <div class="pick"><strong id="pname"></strong><p id="pinfo"></p><p id="ptip"></p></div>
-    <p class="how"><span class="bykey">Steer with the mouse or arrow keys. Hold Space or the mouse button to boost.</span><span class="taps">Tap the arrows to steer, or drag on the grass. Hold Boost to sprint.</span> Boosting burns length.</p>
+    <p class="how">Turn with the arrow buttons, the arrow keys or the mouse. On a phone you can also drag on the grass. Hold Boost or Space to sprint. Boosting burns length.</p>
     <p id="steps" role="status" hidden></p>
     <div class="row"><button class="main" id="play">Play</button><button id="toclassic">Classic mode</button><button id="install" aria-expanded="false" hidden>Install app</button></div>
   </div>
@@ -233,7 +229,7 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
       <dt>Tasks</dt><dd><ul class="tasks" id="btasks"></ul></dd>
       <dt>New here</dt><dd id="bnew"></dd>
       <dt id="bsl">Speed</dt><dd id="bspeed"></dd>
-      <dt>How to play</dt><dd class="how"><span class="bykey">Point the mouse or use the arrow keys to turn. Hold Space or the mouse button to boost.</span><span class="taps">Tap the arrows to turn, or drag on the grass. Hold Boost to sprint.</span> Boosting makes you shorter. <span id="bhow">To take down a snake, cross in front of it so its head hits your body.</span></dd>
+      <dt>How to play</dt><dd class="how">Turn with the arrow buttons, the arrow keys or the mouse. On a phone you can also drag on the grass. Hold Boost or Space to sprint. Boosting makes you shorter. <span id="bhow">To take down a snake, cross in front of it so its head hits your body.</span></dd>
       <dt>You lose if</dt><dd><b id="bavoid"></b> Crossing your own tail is safe.</dd>
     </dl>
     <ul class="menu four">
@@ -316,7 +312,7 @@ const LEVELS=[
     news:'Other snakes. Make one run into your body and it is out: you get 25 points, and it drops cherries.'},
   {name:'Through the gate',half:0,rivals:4,speed:5.7,aggr:0,trees:.4,fruit:.025,tip:'The fence is gone. The orchard never ends.',
     tasks:[['score',300],['kill',1],['orange',8]],
-    news:'No fence. The orchard goes on for ever, so explore. The round map shows who is near.'},
+    news:'No fence. The orchard goes on for ever, so explore. The map at the top right shows who is near: you are the white one.'},
   {name:'Long grass',half:0,rivals:6,speed:6,aggr:.1,trees:.4,fruit:.025,tip:'Turn away early when a snake comes for you.',
     tasks:[['score',350],['kill',2]],
     news:'Hunters. Now and then a snake tries to cut across your path. Turn away early, or boost past it.'},
@@ -702,7 +698,7 @@ function show(){
   $('note').textContent=g.speed!==set.speed||g.wrap!==set.wrap?'New settings apply next game. Restart to use them now.':'';
   const o={
     ready:['Hungry snake',g.wrap==='wall'?'Press an arrow to set off. Don’t hit the fence or yourself.':'Press an arrow to set off. You can pass through the fence, but don’t bite yourself.','Start game'],
-    paused:['Paused',`Score ${g.score}. ${fingers()?'Tap the button':'Press Space'} to resume.`,'Resume'],
+    paused:['Paused',`Score ${g.score}. ${touch.matches?'Tap the button':'Press Space'} to resume.`,'Resume'],
     dead:[record?'New best!':WHY[g.why],`${record?WHY[g.why]+'. ':''}Score ${g.score}, length ${g.body.length}.`,'Play again'],
     won:['You filled the orchard!',`Nothing left to eat. Score ${g.score}.`,'Play again']
   }[g.state];
@@ -905,22 +901,32 @@ function drawWorld(now,dt){
       ctx.beginPath();if(winter)ctx.arc(x,y,r,0,TAU);else ctx.ellipse(x,y,r*1.5,r*.8,now/900+i,0,TAU);ctx.fill();
     }
   }
-  if(!['menu','ready'].includes(w.state)&&(w.cfg.rivals||w.cfg.half))radar(dpr,H);
+  if(!['menu','ready'].includes(w.state)&&(w.cfg.rivals||w.cfg.half))radar(dpr);
   if(stick?.on&&w.state==='playing'){ctx.strokeStyle='#ffffff99';ctx.lineWidth=3*dpr;ctx.beginPath();ctx.arc(stick.x*dpr,stick.y*dpr,46*dpr,0,TAU);ctx.stroke();dot((stick.x+Math.cos(stick.a)*30)*dpr,(stick.y+Math.sin(stick.a)*30)*dpr,18*dpr,'#ffffffb0')}
   ctx=main;
 }
-function radar(dpr,H){
-  const top=fingers(),R=(top?42:50)*dpr,x=top?wc.width-R-14*dpr:R+16*dpr,y=top?R+74*dpr:H-R-16*dpr,me=w.snakes[0],q=R/36;
-  ctx.save();ctx.fillStyle='#10241ae6';ctx.beginPath();ctx.arc(x,y,R,0,TAU);ctx.fill();ctx.clip();
-  if(w.cfg.half){ctx.strokeStyle='#e0a066';ctx.lineWidth=2*dpr;ctx.strokeRect(x+(-w.cfg.half-me.x)*q,y+(-w.cfg.half-me.y)*q,w.cfg.half*2*q,w.cfg.half*2*q)}
-  for(const f of w.food)if(f.kind==='peach')dot(x+(f.x-me.x)*q,y+(f.y-me.y)*q,2.5*dpr,'#ffb3a0');
-  for(const s of w.snakes){
+// The map is a square under the top-right buttons, sized in page pixels
+function mapBox(){
+  const W=wc.clientWidth,side=W>=900&&wc.clientHeight>=600?176:Math.min(104,W*.26);
+  return{x:W-14-side,y:72,side};
+}
+function radar(dpr){
+  const b=mapBox(),half=b.side/2*dpr,x=b.x*dpr+half,y=b.y*dpr+half,me=w.snakes[0],q=half/36,big=b.side>120?1.35:1;
+  const frame=()=>{const c=12*dpr,l=x-half,t=y-half,e=x+half,f=y+half;ctx.beginPath();ctx.moveTo(l+c,t);ctx.arcTo(e,t,e,f,c);ctx.arcTo(e,f,l,f,c);ctx.arcTo(l,f,l,t,c);ctx.arcTo(l,t,e,t,c);ctx.closePath()};
+  ctx.save();frame();ctx.fillStyle='#10241aeb';ctx.fill();ctx.save();ctx.clip();
+  // The faint box is what the screen shows right now
+  ctx.fillStyle='#ffffff1c';ctx.fillRect(x-w.view[0]*q,y-w.view[1]*q,w.view[0]*2*q,w.view[1]*2*q);
+  if(w.cfg.half){ctx.strokeStyle='#e0a066';ctx.lineWidth=2.5*dpr;ctx.strokeRect(x+(-w.cfg.half-me.x)*q,y+(-w.cfg.half-me.y)*q,w.cfg.half*2*q,w.cfg.half*2*q)}
+  for(const f of w.food)if(f.kind==='peach')dot(x+(f.x-me.x)*q,y+(f.y-me.y)*q,2.6*big*dpr,'#ffb3a0');
+  ctx.lineCap=ctx.lineJoin='round';
+  for(const s of[...w.snakes.slice(1),me]){
     if(s.dead)continue;
-    ctx.strokeStyle=s===me?'#ffffff':LOOKS[s.look][0];ctx.lineWidth=2.5*dpr;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+(s.x-me.x)*q,y+(s.y-me.y)*q);
+    const color=s===me?'#ffffff':LOOKS[s.look][0],X=x+(s.x-me.x)*q,Y=y+(s.y-me.y)*q;
+    ctx.strokeStyle=color;ctx.lineWidth=2.6*big*dpr;ctx.beginPath();ctx.moveTo(X,Y);
     for(let i=0;i<s.trail.length;i+=4)ctx.lineTo(x+(s.trail[i][0]-me.x)*q,y+(s.trail[i][1]-me.y)*q);
-    ctx.stroke();dot(x+(s.x-me.x)*q,y+(s.y-me.y)*q,3*dpr,s===me?'#ffffff':LOOKS[s.look][0]);
+    ctx.stroke();dot(X,Y,(s===me?4.6:3.4)*big*dpr,color);if(s===me)dot(X,Y,2.6*big*dpr,MINE[0]);
   }
-  ctx.restore();
+  ctx.restore();frame();ctx.lineWidth=3*dpr;ctx.strokeStyle='#ffffff';ctx.stroke();ctx.restore();
 }
 
 // ---------- Adventure: levels and screens ----------
@@ -1032,16 +1038,16 @@ function advFrame(now,dt){
 // ---------- Adventure: input ----------
 const held=new Set,push={key:false,ptr:false,btn:false};
 let mouse=null,stick=null,thumb=null,way=null;
-// Show the on-screen controls on phones and tablets, and on any other screen once it is touched
-const fingers=()=>document.documentElement.classList.contains('touch');
-function useTouch(){if(!fingers()){document.documentElement.classList.add('touch');dispatchEvent(new Event('resize'))}}
-if(touch.matches)document.documentElement.classList.add('touch');
-addEventListener('pointerdown',e=>{if(e.pointerType==='touch')useTouch()},true);
 // Arrow pad: a tap picks one of four ways; sliding the thumb also reaches the diagonals
-function aimPad(a){
-  way=a;mouse=null;
+let lit=null;
+function light(a){
+  if(a===lit)return;lit=a;
   for(const b of $('arrows').children){const d=DIRS[b.dataset.d];b.classList.toggle('on',a!==null&&d[0]*Math.cos(a)+d[1]*Math.sin(a)>.5)}
 }
+// Once the arrows are in use the mouse stops steering, or moving it off a button would turn the snake.
+// Clicking on the grass gives the mouse control again.
+function byArrows(on){if(!!set.pad!==on){set.pad=on;save('snake.set',set)}}
+function aimPad(a){way=a;mouse=null;light(a)}
 function padAt(e,tap){
   const b=$('arrows').getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
   if(Math.hypot(x,y)<b.width*.1)return;
@@ -1049,17 +1055,20 @@ function padAt(e,tap){
   aimPad(tap||Math.abs(off)<.5?near:near+Math.sign(off)*TAU/8);
 }
 $('arrows').addEventListener('pointerdown',e=>{
-  if(w.state!=='playing'||thumb!==null)return;
+  if(w.state!=='playing'||thumb!==null||e.button>0)return;
+  byArrows(true);
   e.preventDefault();thumb=e.pointerId;try{$('arrows').setPointerCapture(thumb)}catch{}padAt(e,true);
 });
 $('arrows').addEventListener('pointermove',e=>{if(e.pointerId===thumb)padAt(e)});
 for(const n of['pointerup','pointercancel'])$('arrows').addEventListener(n,e=>{if(e.pointerId===thumb){thumb=null;steerMe();aimPad(null)}});
+for(const n of['arrows','boost'])$(n).addEventListener('mousedown',e=>e.preventDefault());
 $('arrows').addEventListener('click',e=>{const b=e.target.closest('button');if(!e.detail&&b&&w.state==='playing'){const d=DIRS[b.dataset.d];w.snakes[0].aim=Math.atan2(d[1],d[0])}});
 function steerMe(){
   const me=w.snakes[0];let x=0,y=0;
   for(const c of held){const d=DIRS[KEYS[c]];x+=d[0];y+=d[1]}
   if(x||y)me.aim=Math.atan2(y,x);else if(way!==null)me.aim=way;else if(stick?.on)me.aim=stick.a;else if(mouse!==null)me.aim=mouse;
   me.boost=push.key||push.ptr||push.btn;
+  light(x||y?Math.atan2(y,x):way);
 }
 function advKey(e){
   const s=w.state;
@@ -1082,13 +1091,13 @@ const fromHead=e=>{const b=wc.getBoundingClientRect();return[e.clientX-b.left-b.
 wc.addEventListener('pointerdown',e=>{
   if(w.state!=='playing')return;
   try{wc.setPointerCapture(e.pointerId)}catch{}
-  if(e.pointerType==='mouse'){if(e.button===0){push.ptr=true;const[x,y]=fromHead(e);mouse=Math.atan2(y,x)}}
+  if(e.pointerType==='mouse'){if(e.button===0){byArrows(false);push.ptr=true;const[x,y]=fromHead(e);mouse=Math.atan2(y,x)}}
   else if(!stick)stick={id:e.pointerId,x:e.clientX,y:e.clientY,a:0,on:false};
   else push.ptr=true;
 });
 wc.addEventListener('pointermove',e=>{
   if(w.state!=='playing')return;
-  if(e.pointerType==='mouse'){const[x,y]=fromHead(e);if(!held.size&&Math.hypot(x,y)>8)mouse=Math.atan2(y,x)}
+  if(e.pointerType==='mouse'){const[x,y]=fromHead(e);if(!set.pad&&!held.size&&Math.hypot(x,y)>8)mouse=Math.atan2(y,x)}
   else if(stick?.id===e.pointerId){
     const x=e.clientX-stick.x,y=e.clientY-stick.y,d=Math.hypot(x,y);
     if(d>9){stick.on=true;stick.a=Math.atan2(y,x);if(d>46){stick.x+=x*(1-46/d);stick.y+=y*(1-46/d)}}
