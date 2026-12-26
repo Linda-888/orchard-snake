@@ -11,10 +11,14 @@
   "durable_objects": {
     "bindings": [
       { "name": "ACCOUNT", "class_name": "Account" },
+      { "name": "BOARD", "class_name": "Board" },
       { "name": "PARTY", "class_name": "Party" }
     ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Account", "Party"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Account", "Party"] },
+    { "tag": "v2", "new_sqlite_classes": ["Board"] }
+  ],
   // 同一个网络每分钟最多登录或注册 20 次、进房间 40 次
   "ratelimits": [
     { "name": "LOGINS", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },

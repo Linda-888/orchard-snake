@@ -2,7 +2,7 @@
   "name": "orchard-snake",
   "private": true,
   "type": "module",
-  "description": "Accounts, progress and rooms for playing Orchard Snake with friends",
+  "description": "Accounts, progress, the Endless leaderboard and rooms for playing Orchard Snake with friends",
   "scripts": {
     "dev": "wrangler dev",
     "test": "node test/api.mjs && node test/party.mjs && node test/time.mjs",

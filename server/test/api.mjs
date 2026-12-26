@@ -28,5 +28,19 @@ async function accounts(){
   eq('foreign site',(await call('GET','/progress',undefined,b.token,'https://evil.example'))[0],403);
   const o=await call('OPTIONS','/progress');eq('preflight',[o[0],o[2].get('access-control-allow-origin'),/PUT/.test(o[2].get('access-control-allow-methods'))],[204,FROM,true]);
 }
-const r=await Promise.allSettled([accounts()]);for(const x of r)if(x.status==='rejected'){bad++;console.log('CRASH',x.reason)}
+// 无尽模式的排行榜：长度跟着进度一起存，变长了才更新
+async function board(){
+  const top=async t=>(await call('GET','/board',undefined,t))[1],put=async(p,len,v)=>(await call('PUT','/progress',{data:{open:1,times:{},best:{endless:len}},v},p.token))[0];
+  const[a,b,c]=await Promise.all(['a','b','c'].map(async x=>(await call('POST','/signup',{name:x+'_'+tag,key:key(x)}))[1])),base=7000+Math.floor(Math.random()*2000);
+  eq('nobody logged in',[(await call('GET','/board'))[0],Array.isArray((await top()).top),(await top()).me],[200,true,null]);eq('not played yet',(await top(a.token)).me,null);
+  await put(a,base,0);await put(b,base+1,0);const n=(await top(b.token)).me.rank;
+  eq('in order',[(await top(b.token)).me,(await top(a.token)).me],[{len:base+1,rank:n},{len:base,rank:n+1}]);
+  if(n<20)eq('name and length, no id',(await top()).top[n-1],[b.name,base+1]);
+  await put(c,base,0);eq('same length, first come first',(await top(c.token)).me.rank,n+2);
+  await put(a,base-5,1);eq('shorter changes nothing',(await top(a.token)).me,{len:base,rank:n+1});
+  await put(a,base+2,2);eq('longer moves up',[(await top(a.token)).me,(await top(b.token)).me.rank],[{len:base+2,rank:n},n+1]);
+  let v=1;for(const x of[1e6,-3,99999,base+50.5,'9000',null,5])eq('odd length '+x,[await put(c,x,v++),(await top(c.token)).me.len],[200,base]);
+  eq('at most 20',(await top()).top.length<=20,true);eq('forged ticket still sees the board',(await call('GET','/board',undefined,'x.y'))[0],200);eq('foreign site',(await call('GET','/board',undefined,'','https://evil.example'))[0],403);
+}
+const r=await Promise.allSettled([accounts(),board()]);for(const x of r)if(x.status==='rejected'){bad++;console.log('CRASH',x.reason)}
 console.log(bad?bad+' of '+n+' failed':n+' checks ok');process.exit(bad?1:0);

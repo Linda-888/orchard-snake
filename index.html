@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Orchard Snake</title>
-<meta name="claude:search" content="Orchard Snake is a snake game with levels, in the style of slither games. Steer a blue snake freely around an orchard with the mouse, arrow keys or touch, and tick off each level’s tasks: score points, eat certain fruit, take down rival snakes. From level 4 the map is endless. Levels run through spring, summer, autumn and winter, each faster than the last. On-screen arrows steer with a click or a tap. A classic mode keeps the original grid snake on a wood-framed board with solid or open walls.">
+<meta name="claude:search" content="Orchard Snake is a snake game with levels, in the style of slither games. Steer a blue snake freely around an orchard with the mouse, arrow keys or touch, and tick off each level’s tasks: score points, eat certain fruit, take down rival snakes. From level 4 the map is endless. An Endless mode has no tasks, only how long you can get, with a leaderboard. Levels run through spring, summer, autumn and winter, each faster than the last. On-screen arrows steer with a click or a tap. A classic mode keeps the original grid snake on a wood-framed board with solid or open walls.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -161,7 +161,7 @@ h2{margin:0;font:400 28px/1.15 "Lilita One","Arial Rounded MT Bold",system-ui,sa
 #enter label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 input{font:inherit;font-size:16px;width:100%;min-height:48px;padding:0 14px;border:1.5px solid light-dark(#8fa393,#5d7a6a);border-radius:12px;background:var(--card);color:var(--ink)}
 input:focus-visible{outline:3px solid var(--go);outline-offset:1px}
-.more{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.more button{flex:1;border:1.5px solid var(--line);min-height:44px}
+.more{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.more button{flex:1 0 auto;border:1.5px solid var(--line);min-height:44px}
 #door,#lobby{display:grid;gap:14px}#orcode{margin-top:4px}
 .pair{display:flex;gap:8px}.pair input{flex:1;min-width:0;letter-spacing:.12em;text-transform:uppercase}.pair input::placeholder{color:var(--soft);opacity:.6}.pair button{padding:0 18px;font-weight:600}
 .ticket{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:14px;background:var(--line)}
@@ -172,13 +172,21 @@ input:focus-visible{outline:3px solid var(--go);outline-offset:1px}
 #rlist span{flex:none;color:var(--soft)}#rlist b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rlist .free b{font-weight:400;color:var(--soft)}#rlist .free i{background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}
 .goal .crew{margin-top:7px;padding-top:7px;border-top:1.5px solid var(--line);gap:3px;font-size:14px}.goal .crew i{width:11px;height:11px}
 #rank{margin:14px 0;font-size:16px;text-align:left}
+.gauge{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:1px 16px}
+.gauge dt{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gauge dd{font-size:15px;font-weight:600;text-align:right}.gauge dd:first-of-type{font-size:28px;font-weight:700}
+.board{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
+.board li{display:flex;gap:10px;padding:6px 10px;border-radius:10px;line-height:1.4}
+.board em{flex:none;min-width:1.6em;font-style:normal;text-align:right;color:var(--soft)}.board span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board b{margin-left:auto}
+.board .me{background:var(--line);font-weight:700}.board .me em{color:inherit}
+#card .board{margin:14px 0 4px;text-align:left}#card .board li{padding-block:3px}
+@media(max-height:520px){#podium{display:none}}
 .stage{display:flex;align-items:center;gap:8px;text-align:center}.stage div{flex:1;min-width:0}.stage strong,.stage span{display:block}.stage span{color:var(--soft);font-size:15px}
 .stage button{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border:1.5px solid var(--line)}.stage svg{width:18px;fill:currentColor}
 .links{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between}
 .links button{padding:0;color:var(--go);font-weight:600;font-size:15px;text-align:left}
 dialog button:disabled,input:disabled{opacity:.5;cursor:default}
 #who{display:block;font-size:20px;color:var(--ink);overflow-wrap:anywhere}
-#acctNote:empty,#rnote:empty,#rhost:empty{display:none}#rnote{overflow-wrap:anywhere}#acctNote.bad,#rnote.bad{font-weight:600;color:light-dark(#b3261e,#ffa49b)}
+#acctNote:empty,#rnote:empty,#rhost:empty,#topnote:empty{display:none}#rnote{overflow-wrap:anywhere}#acctNote.bad,#rnote.bad,#topnote.bad{font-weight:600;color:light-dark(#b3261e,#ffa49b)}
 @media(max-height:480px) and (min-width:560px){.goal{position:relative}#hud:has(.goal .crew:not([hidden]))~#toast{top:80%;max-width:min(340px,100vw - 330px)}.goal .crew{position:absolute;left:calc(100% + 8px);top:0;width:150px;margin:0;padding:8px 12px;border:0;border-radius:14px;background:var(--card)}}
 @media(max-width:860px) and (min-height:481px){#hud:has(.goal .crew:not([hidden]))~#toast{top:38%}}
 @media(max-width:480px){.goal strong{white-space:normal;line-height:1.3}.menu:not(.four){grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -241,7 +249,7 @@ dialog button:disabled,input:disabled{opacity:.5;cursor:default}
 <section id="adv" data-a="aLevels" aria-label="Levels">
   <canvas id="world" role="img" data-a="aWorld" aria-label="Top view of the orchard, with your blue snake in the middle"></canvas>
   <div id="hud" hidden>
-    <div class="goal"><strong id="lname">Level 1</strong><ul class="tasks" id="ltasks"></ul><ul class="crew" id="crew" hidden></ul></div>
+    <div class="goal"><strong id="lname">Level 1</strong><ul class="tasks" id="ltasks"></ul><dl class="gauge" id="gauge" hidden></dl><ul class="crew" id="crew" hidden></ul></div>
     <div class="icons">
       <button id="asound" aria-label="Sound"></button>
       <button id="apause" data-a="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
@@ -266,14 +274,14 @@ dialog button:disabled,input:disabled{opacity:.5;cursor:default}
     <div class="tiles" id="tiles"></div>
     <div class="pick"><strong id="pname"></strong><p id="pinfo"></p><p id="ptip"></p></div>
     <p class="how" data-t="how">Turn with the arrow buttons, the arrow keys or the mouse. On a phone you can also drag on the grass. Hold Boost or Space to sprint. Boosting makes you shorter.</p>
-    <div class="more"><button id="toclassic" data-t="classic">Classic mode</button><button id="install" data-t="install" aria-expanded="false" hidden>Install app</button></div>
+    <div class="more"><button id="toboard" data-t="board">Leaderboard</button><button id="toclassic" data-t="classic">Classic mode</button><button id="install" data-t="install" aria-expanded="false" hidden>Install app</button></div>
     <p id="steps" role="status" hidden></p>
-    <div class="row"><button class="main" id="play" data-t="play">Play</button><button id="friends" data-t="party">Play with friends</button></div>
+    <div class="row"><button class="main" id="play" data-t="play">Play</button><button id="endless" data-t="endless">Endless</button><button id="friends" data-t="party">Play with friends</button></div>
   </div>
   <div id="brief" class="sheet" role="dialog" aria-labelledby="btitle" hidden>
     <strong id="btitle"></strong>
     <dl class="facts">
-      <dt data-t="hTasks">Tasks</dt><dd><ul class="tasks" id="btasks"></ul></dd>
+      <dt id="bgoal">Tasks</dt><dd><ul class="tasks" id="btasks"></ul><span id="bend" data-t="endGoal">Grow as long as you can. There are no tasks and no finish.</span></dd>
       <dt data-t="hNew">New here</dt><dd id="bnew"></dd>
       <dt id="bsl" data-t="hSpeed">Speed</dt><dd id="bspeed"></dd>
       <dt data-t="hHow">How to play</dt><dd class="how"><span data-t="how">Turn with the arrow buttons, the arrow keys or the mouse. On a phone you can also drag on the grass. Hold Boost or Space to sprint. Boosting makes you shorter.</span> <span id="bhow" data-t="howKill">To take down a snake, boost across right in front of its head so it hits your body. The later the level, the better they dodge.</span></dd>
@@ -285,9 +293,9 @@ dialog button:disabled,input:disabled{opacity:.5;cursor:default}
       <li><canvas data-f="orange" width="96" height="96"></canvas><span>15</span></li>
       <li><canvas data-f="peach" width="96" height="96"></canvas><span data-t="range">40 to 60</span></li>
     </ul>
-    <div class="row"><button class="main" id="bgo" data-t="start">Start</button><button id="bback" data-t="levels">Levels</button></div>
+    <div class="row"><button class="main" id="bgo" data-t="start">Start</button><button id="bboard" data-t="board" hidden>Leaderboard</button><button id="bback" data-t="levels">Levels</button></div>
   </div>
-  <div id="card" class="sheet" role="status" hidden><strong id="cttl"></strong><p id="cmsg"></p><ul class="tasks" id="ctasks"></ul><ul class="crew" id="rank" hidden></ul><p id="cnext"></p><div class="row"><button class="main" id="cgo"></button><button id="cback" data-t="levels">Levels</button></div></div>
+  <div id="card" class="sheet" role="status" hidden><strong id="cttl"></strong><p id="cmsg"></p><ul class="tasks" id="ctasks"></ul><ul class="crew" id="rank" hidden></ul><ol class="board" id="podium" hidden></ol><p id="cnext"></p><div class="row"><button class="main" id="cgo"></button><button id="cboard" data-t="board" hidden>Leaderboard</button><button id="cback" data-t="levels">Levels</button></div></div>
 </section>
 <dialog id="prefs" aria-labelledby="prefst"><div>
   <h2 id="prefst" data-t="settings">Settings</h2>
@@ -307,6 +315,14 @@ dialog button:disabled,input:disabled{opacity:.5;cursor:default}
   </form>
   <div id="mine" hidden><b id="who"></b><button id="out" class="line" data-t="logout">Log out</button></div>
   <p id="acctNote" role="status"></p>
+  <button class="line" data-close data-t="close">Close</button>
+</div></dialog>
+<dialog id="top" aria-labelledby="topt"><div>
+  <h2 id="topt" data-t="board">Leaderboard</h2>
+  <p data-t="boardWhy">The longest snakes in Endless mode.</p>
+  <ol class="board" id="toplist"></ol>
+  <p id="topnote" role="status"></p>
+  <button class="main2" id="toplogin" data-t="login">Log in</button>
   <button class="line" data-close data-t="close">Close</button>
 </div></dialog>
 <dialog id="party" aria-labelledby="partyt"><div>
@@ -344,6 +360,9 @@ en:{self:'English',
   how:'Turn with the arrow buttons, the arrow keys or the mouse. On a phone you can also drag on the grass. Hold Boost or Space to sprint. Boosting makes you shorter.',
   howKill:'To take down a snake, boost across right in front of its head so it hits your body. The later the level, the better they dodge.',
   boost:'Boost',play:'Play',classic:'Classic mode',install:'Install app',start:'Start',levels:'Levels',
+  endless:'Endless',hGoal:'Goal',endGoal:'Grow as long as you can. There are no tasks and no finish.',endNews:'Snakes that are out drop cherries. The longer you get, the faster and busier the orchard gets, and the seasons keep turning.',endTip:'How long can you get?',
+  length:'Length',yourBest:'Your best',first:'No. 1',endSum:(n,t)=>`Length ${n} in ${t}.`,bestLen:n=>`Your best is ${n}.`,
+  board:'Leaderboard',boardWhy:'The longest snakes in Endless mode.',boardEmpty:'Nobody is on the board yet. Be the first!',boardSeen:'Everyone can see your username and length here.',boardLogin:'Log in to get on the leaderboard. Everyone will see your username and length.',
   year:n=>`Year ${n}`,lv:n=>`Level ${n}`,named:(n,s)=>`Level ${n}: ${s}`,locked:n=>`Level ${n}, locked`,seasons:['Spring','Summer','Autumn','Winter'],
   tasks:n=>n===1?'1 task':n+' tasks',info:(c,p)=>`${TEXT.en.tasks(c.tasks.length)}, ${c.half?'fenced':'endless'}, ${c.rivals?c.rivals+' rivals':'no rivals'}, ${p}× speed.`,bestTime:t=>` Best time ${t}.`,
   hTasks:'Tasks',hNew:'New here',hSpeed:'Speed',hHow:'How to play',hLose:'You lose if',tail:'Crossing your own tail is safe.',pace:p=>`${p}× as fast as level 1.`,
@@ -388,6 +407,9 @@ zh:{self:'中文',
   how:'用方向按钮、方向键或鼠标转弯。在手机上也可以在草地上拖动。按住“加速”或空格键冲刺。加速会让你变短。',
   howKill:'想击倒一条蛇，就加速从它头前面切过去，让它撞上你的身体。关卡越往后，它们越会躲。',
   boost:'加速',play:'开始',classic:'经典模式',install:'安装应用',start:'出发',levels:'关卡',
+  endless:'无尽模式',hGoal:'目标',endGoal:'长得越长越好。没有任务，也没有终点，可以一直玩下去。',endNews:'其他蛇出局后会掉下樱桃。你越长，果园就越快、越拥挤，季节也会不停轮换。',endTip:'看看你能长到多长。',
+  length:'长度',yourBest:'你的最长',first:'第 1 名',endSum:(n,t)=>`长度 ${n}，用时 ${t}。`,bestLen:n=>`你的最长纪录是 ${n}。`,
+  board:'排行榜',boardWhy:'无尽模式里最长的蛇。',boardEmpty:'榜上还没有人，来当第一个吧！',boardSeen:'所有人都能在这里看到你的用户名和长度。',boardLogin:'登录后就能上榜。所有人都会看到你的用户名和长度。',
   year:n=>`第 ${n} 年`,lv:n=>`第 ${n} 关`,named:(n,s)=>`第 ${n} 关：${s}`,locked:n=>`第 ${n} 关，未解锁`,seasons:['春','夏','秋','冬'],
   tasks:n=>`${n} 个任务`,info:(c,p)=>`${c.tasks.length} 个任务，${c.half?'有围栏':'无边界'}，${c.rivals?c.rivals+' 条对手蛇':'没有对手'}，${p} 倍速度。`,bestTime:t=>`最快 ${t}。`,
   hTasks:'任务',hNew:'新内容',hSpeed:'速度',hHow:'玩法',hLose:'会输的情况',tail:'碰到自己的身体没关系。',pace:p=>`是第 1 关的 ${p} 倍。`,
@@ -432,6 +454,9 @@ ja:{self:'日本語',
   how:'矢印ボタン、矢印キー、マウスで曲がります。スマホでは芝生の上をドラッグしても動かせます。「ダッシュ」かスペースキーを押している間は速く走ります。ダッシュすると体が短くなります。',
   howKill:'ヘビを倒すには、頭のすぐ前をダッシュで横切り、自分の体にぶつけます。先のステージほど、相手はよくかわします。',
   boost:'ダッシュ',play:'プレイ',classic:'クラシック',install:'アプリを追加',start:'スタート',levels:'ステージ',
+  endless:'エンドレス',hGoal:'目標',endGoal:'できるだけ長くなりましょう。タスクもゴールもなく、いつまでも遊べます。',endNews:'倒れたヘビはサクランボを落とします。長くなるほど速く、にぎやかになり、季節もめぐり続けます。',endTip:'どこまで長くなれるかな？',
+  length:'長さ',yourBest:'自己ベスト',first:'1位',endSum:(n,t)=>`長さ ${n}、タイム ${t}。`,bestLen:n=>`自己ベストは ${n} です。`,
+  board:'ランキング',boardWhy:'エンドレスでいちばん長いヘビたちです。',boardEmpty:'まだだれもいません。最初の1人になりましょう！',boardSeen:'ユーザー名と長さは、ここで全員に表示されます。',boardLogin:'ログインするとランキングに載ります。ユーザー名と長さは全員に表示されます。',
   year:n=>`${n}年目`,lv:n=>`ステージ${n}`,named:(n,s)=>`ステージ${n}：${s}`,locked:n=>`ステージ${n}、ロック中`,seasons:['春','夏','秋','冬'],
   tasks:n=>`タスク${n}個`,info:(c,p)=>`タスク${c.tasks.length}個、${c.half?'柵あり':'果てなし'}、${c.rivals?'ライバル'+c.rivals+'匹':'ライバルなし'}、速さ${p}倍。`,bestTime:t=>`ベストタイム ${t}。`,
   hTasks:'タスク',hNew:'新要素',hSpeed:'速さ',hHow:'遊び方',hLose:'負ける条件',tail:'自分の体を横切るのは平気です。',pace:p=>`ステージ1の${p}倍の速さです。`,
@@ -476,6 +501,9 @@ es:{self:'Español',
   how:'Gira con los botones de flecha, las teclas de flecha o el ratón. En el móvil también puedes arrastrar sobre la hierba. Mantén pulsado Turbo o Espacio para acelerar. El turbo te acorta.',
   howKill:'Para eliminar a una serpiente, crúzate con el turbo justo delante de su cabeza para que choque con tu cuerpo. Cuanto más alto es el nivel, mejor esquivan.',
   boost:'Turbo',play:'Jugar',classic:'Modo clásico',install:'Instalar app',start:'Empezar',levels:'Niveles',
+  endless:'Sin fin',hGoal:'Objetivo',endGoal:'Crece todo lo que puedas. No hay tareas ni meta.',endNews:'Las serpientes eliminadas sueltan cerezas. Cuanto más creces, más rápido y concurrido está el huerto, y las estaciones no paran de pasar.',endTip:'¿Hasta dónde puedes crecer?',
+  length:'Longitud',yourBest:'Tu récord',first:'N.º 1',endSum:(n,t)=>`Longitud ${n} en ${t}.`,bestLen:n=>`Tu récord es ${n}.`,
+  board:'Clasificación',boardWhy:'Las serpientes más largas del modo Sin fin.',boardEmpty:'Aún no hay nadie. ¡Estrena la clasificación!',boardSeen:'Todo el mundo puede ver aquí tu usuario y tu longitud.',boardLogin:'Entra para aparecer en la clasificación. Todo el mundo verá tu usuario y tu longitud.',
   year:n=>`Año ${n}`,lv:n=>`Nivel ${n}`,named:(n,s)=>`Nivel ${n}: ${s}`,locked:n=>`Nivel ${n}, bloqueado`,seasons:['Primavera','Verano','Otoño','Invierno'],
   tasks:n=>n===1?'1 tarea':n+' tareas',info:(c,p)=>`${TEXT.es.tasks(c.tasks.length)}, ${c.half?'con valla':'sin límites'}, ${c.rivals?c.rivals+' rivales':'sin rivales'}, velocidad ${p}×.`,bestTime:t=>` Mejor tiempo: ${t}.`,
   hTasks:'Tareas',hNew:'Novedad',hSpeed:'Velocidad',hHow:'Cómo se juega',hLose:'Pierdes si',tail:'Cruzar tu propia cola no hace daño.',pace:p=>`${p} veces la del nivel 1.`,
@@ -520,6 +548,9 @@ fr:{self:'Français',
   how:'Tourne avec les boutons fléchés, les touches fléchées ou la souris. Sur téléphone, tu peux aussi glisser le doigt sur l’herbe. Maintiens Turbo ou Espace pour accélérer. Le turbo te raccourcit.',
   howKill:'Pour éliminer un serpent, passe en turbo juste devant sa tête pour qu’il heurte ton corps. Plus le niveau est élevé, mieux ils esquivent.',
   boost:'Turbo',play:'Jouer',classic:'Mode classique',install:'Installer l’appli',start:'C’est parti',levels:'Niveaux',
+  endless:'Sans fin',hGoal:'But',endGoal:'Deviens le plus long possible. Il n’y a ni tâches ni arrivée.',endNews:'Les serpents éliminés laissent des cerises. Plus tu es long, plus ça va vite et plus il y a de monde, et les saisons défilent sans arrêt.',endTip:'Jusqu’où vas-tu grandir ?',
+  length:'Longueur',yourBest:'Ton record',first:'N° 1',endSum:(n,t)=>`Longueur ${n} en ${t}.`,bestLen:n=>`Ton record est de ${n}.`,
+  board:'Classement',boardWhy:'Les plus longs serpents du mode Sans fin.',boardEmpty:'Personne pour l’instant. À toi d’ouvrir le classement !',boardSeen:'Tout le monde peut voir ici ton nom d’utilisateur et ta longueur.',boardLogin:'Connecte-toi pour entrer au classement. Tout le monde verra ton nom d’utilisateur et ta longueur.',
   year:n=>`Année ${n}`,lv:n=>`Niveau ${n}`,named:(n,s)=>`Niveau ${n} : ${s}`,locked:n=>`Niveau ${n}, verrouillé`,seasons:['Printemps','Été','Automne','Hiver'],
   tasks:n=>n===1?'1 tâche':n+' tâches',info:(c,p)=>`${TEXT.fr.tasks(c.tasks.length)}, ${c.half?'avec clôture':'sans limites'}, ${c.rivals?c.rivals+' rivaux':'aucun rival'}, vitesse ${p}×.`,bestTime:t=>` Meilleur temps : ${t}.`,
   hTasks:'Tâches',hNew:'Nouveau',hSpeed:'Vitesse',hHow:'Comment jouer',hLose:'Tu perds si',tail:'Croiser ta propre queue est sans danger.',pace:p=>`${p} fois celle du niveau 1.`,
@@ -564,6 +595,9 @@ ko:{self:'한국어',
   how:'화살표 버튼, 방향키, 마우스로 방향을 바꿔요. 휴대폰에서는 잔디를 드래그해도 돼요. 가속 버튼이나 스페이스바를 누르고 있으면 빨리 달려요. 가속하면 몸이 짧아져요.',
   howKill:'뱀을 잡으려면 머리 바로 앞을 가속으로 가로질러 내 몸에 부딪히게 하세요. 뒤 스테이지일수록 더 잘 피해요.',
   boost:'가속',play:'플레이',classic:'클래식 모드',install:'앱 설치',start:'시작',levels:'스테이지',
+  endless:'무한 모드',hGoal:'목표',endGoal:'최대한 길게 자라 보세요. 과제도 끝도 없어요.',endNews:'잡힌 뱀은 체리를 떨어뜨려요. 길어질수록 더 빠르고 북적이고, 계절도 계속 바뀌어요.',endTip:'얼마나 길어질 수 있을까요?',
+  length:'길이',yourBest:'내 최고 기록',first:'1위',endSum:(n,t)=>`길이 ${n}, 시간 ${t}.`,bestLen:n=>`내 최고 기록: ${n}.`,
+  board:'순위표',boardWhy:'무한 모드에서 가장 긴 뱀들이에요.',boardEmpty:'아직 아무도 없어요. 첫 번째가 되어 보세요!',boardSeen:'아이디와 길이는 여기서 모두에게 보여요.',boardLogin:'로그인하면 순위표에 올라가요. 아이디와 길이는 모두에게 보여요.',
   year:n=>`${n}년째`,lv:n=>`스테이지 ${n}`,named:(n,s)=>`스테이지 ${n}: ${s}`,locked:n=>`스테이지 ${n}, 잠김`,seasons:['봄','여름','가을','겨울'],
   tasks:n=>`과제 ${n}개`,info:(c,p)=>`과제 ${c.tasks.length}개, ${c.half?'울타리 있음':'끝없는 맵'}, ${c.rivals?'라이벌 '+c.rivals+'마리':'라이벌 없음'}, 속도 ${p}배.`,bestTime:t=>` 최고 기록 ${t}.`,
   hTasks:'과제',hNew:'새로운 점',hSpeed:'속도',hHow:'플레이 방법',hLose:'지는 경우',tail:'자기 몸을 지나가는 건 괜찮아요.',pace:p=>`스테이지 1의 ${p}배예요.`,
@@ -608,6 +642,9 @@ th:{self:'ไทย',
   how:'เลี้ยวด้วยปุ่มลูกศร แป้นลูกศร หรือเมาส์ บนมือถือจะลากนิ้วบนหญ้าก็ได้ กดปุ่มเร่งหรือ Space ค้างไว้เพื่อพุ่ง การเร่งทำให้ตัวสั้นลง',
   howKill:'ถ้าจะล้มงู ให้เร่งตัดหน้าหัวของมันในระยะใกล้ เพื่อให้มันชนตัวคุณ ยิ่งด่านสูง งูยิ่งหลบเก่ง',
   boost:'เร่ง',play:'เล่น',classic:'โหมดคลาสสิก',install:'ติดตั้งแอป',start:'เริ่ม',levels:'ด่าน',
+  endless:'โหมดไม่มีจบ',hGoal:'เป้าหมาย',endGoal:'โตให้ยาวที่สุด ไม่มีภารกิจและไม่มีเส้นชัย',endNews:'งูที่แพ้จะทิ้งเชอร์รีไว้ ยิ่งคุณยาว สวนก็ยิ่งเร็วและแน่นขึ้น และฤดูจะหมุนเวียนไปเรื่อย ๆ',endTip:'คุณจะยาวได้แค่ไหน',
+  length:'ความยาว',yourBest:'สถิติของคุณ',first:'อันดับ 1',endSum:(n,t)=>`ยาว ${n} ใช้เวลา ${t}`,bestLen:n=>`สถิติของคุณคือ ${n}`,
+  board:'ตารางอันดับ',boardWhy:'งูที่ยาวที่สุดในโหมดไม่มีจบ',boardEmpty:'ยังไม่มีใครอยู่บนตาราง มาเป็นคนแรกกัน!',boardSeen:'ทุกคนเห็นชื่อผู้ใช้และความยาวของคุณได้ที่นี่',boardLogin:'เข้าสู่ระบบเพื่อขึ้นตารางอันดับ ทุกคนจะเห็นชื่อผู้ใช้และความยาวของคุณ',
   year:n=>`ปีที่ ${n}`,lv:n=>`ด่าน ${n}`,named:(n,s)=>`ด่าน ${n}: ${s}`,locked:n=>`ด่าน ${n} ล็อกอยู่`,seasons:['ใบไม้ผลิ','ร้อน','ใบไม้ร่วง','หนาว'],
   tasks:n=>`${n} ภารกิจ`,info:(c,p)=>`${c.tasks.length} ภารกิจ, ${c.half?'มีรั้ว':'ไร้ขอบเขต'}, ${c.rivals?'คู่แข่ง '+c.rivals+' ตัว':'ไม่มีคู่แข่ง'}, เร็ว ${p} เท่า`,bestTime:t=>` เวลาดีที่สุด ${t}`,
   hTasks:'ภารกิจ',hNew:'สิ่งใหม่',hSpeed:'ความเร็ว',hHow:'วิธีเล่น',hLose:'แพ้เมื่อ',tail:'ผ่านตัวเองได้ ไม่เป็นไร',pace:p=>`เร็วเป็น ${p} เท่าของด่าน 1`,
@@ -696,7 +733,7 @@ function step(g,rnd=Math.random){
 
 //#region adventure: pure rules, no DOM
 // Distances are in squares, angles in radians. A world is plain JSON, so it can be saved as it is.
-const SEG=.35,CHUNK=9,NEAR=26,FAR=32,GROW=.12,CUTOFF=25,GRACE=2.5;
+const SEG=.35,CHUNK=9,NEAR=26,FAR=32,GROW=.12,CUTOFF=25,GRACE=2.5,LONGEST=9999;
 const NAMES=18;
 // half: distance from the centre to the fence, 0 for endless. aggr: how often rivals come after you.
 const LEVELS=[
@@ -713,8 +750,15 @@ const LEVELS=[
   {half:0,rivals:9,speed:7.9,aggr:.35,trees:.45,fruit:.017,tasks:[['score',600],['kill',3],['cherry',30]]},
   {half:0,rivals:10,speed:8.2,aggr:.4,trees:.4,fruit:.03,tasks:[['score',800],['kill',4],['peach',3],['len',80]]}
 ];
+// Endless mode is level 0: no tasks and no finish, only how long you get. It grows harder with the longest you have been in this run,
+// up to a length of 800, and the season turns every 100.
+function endlessCfg(len){
+  const k=Math.min(1,Math.max(0,len-14)/786);
+  return{half:0,year:1,season:Math.floor(len/100)%4,tasks:[],trees:.35,fruit:.028,rivals:5+Math.round(k*4),speed:5.2+k*1.8,aggr:.05+k*.25,hunters:k<.6?1:2,lag:.55-k*.25,sight:1.7+k};
+}
 // Past level 12 the year starts again, harder each time round
 function levelCfg(n){
+  if(!n)return endlessCfg(14);
   // wits: 0 while rivals are easy prey (up to level 3), 1 from level 12 on
   const i=(n-1)%12,y=Math.floor((n-1)/12),b=LEVELS[i],wits=Math.min(1,Math.max(0,(n-3)/9));
   return{...b,year:y+1,season:Math.floor(i/3),tasks:b.tasks.map(([k,n])=>[k,k==='score'?Math.round(n*(1+Math.min(1,y*.2))/10)*10:Math.ceil(n*(1+Math.min(1,y*.2)))]),half:b.half&&b.half+y*4,
@@ -725,7 +769,7 @@ const girth=s=>.4+Math.min(.42,Math.max(0,s.len-14)*.0015);
 function hash(x,y,s){let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(s,1442695041);h=Math.imul(h^h>>>13,1274126177);h=Math.imul(h^h>>>15,1911520717);return((h^h>>>16)>>>0)/4294967296}
 // Trees come from the chunk's coordinates, so an endless orchard needs no stored map
 function treeIn(w,cx,cy){
-  const n=w.n,r=1+hash(cx,cy,n+90)*.8,x=(cx+.22+hash(cx,cy,n+30)*.56)*CHUNK,y=(cy+.22+hash(cx,cy,n+60)*.56)*CHUNK,h=w.cfg.half;
+  const n=w.map??w.n,r=1+hash(cx,cy,n+90)*.8,x=(cx+.22+hash(cx,cy,n+30)*.56)*CHUNK,y=(cy+.22+hash(cx,cy,n+60)*.56)*CHUNK,h=w.cfg.half;
   let odds=w.cfg.trees;
   if(h){const m=Math.max(Math.abs(x),Math.abs(y));if(Math.abs(m-h)<r+(m<h?1.6:.8))return null;if(m>h)odds=.85}
   if(hash(cx,cy,n)>odds||Math.hypot(x,y)<7)return null;
@@ -744,6 +788,8 @@ function makeWorld(n,rnd=Math.random,demo=false){
   const cfg=levelCfg(n);
   if(demo)Object.assign(cfg,{half:0,rivals:9,speed:5.2,tasks:[['score',1e9]],trees:.45,aggr:0,fruit:.04});
   const w={n,cfg,t:0,score:0,kills:0,ate:{},done:cfg.tasks.map(()=>false),state:demo?'menu':'playing',why:'',snakes:[],food:[],wait:0,nid:0,ev:[],view:[14,9]};
+  // Every run of Endless has its own trees
+  if(!n)Object.assign(w,{top:14,map:Math.floor(rnd()*1e6)});
   const me=makeSnake(w,0,0,0,14,demo);me.look=me.name=-1;
   for(let i=1;i<=14;i++)me.trail.push([-i*SEG,0]);
   w.snakes.push(me);
@@ -784,7 +830,7 @@ function addRival(w,rnd,first,me=w.snakes[0]){
     else{const d=first?19+rnd()*11:NEAR+rnd()*6;x=me.x+Math.cos(a)*d;y=me.y+Math.sin(a)*d}
     if(blocked(w,x,y,1.6))continue;
     // A new snake starts coiled on one spot and unrolls as it moves off
-    w.snakes.push(makeSnake(w,x,y,h?Math.atan2(-y,-x):rnd()*Math.PI*2,14+rnd()*Math.min(90,10+w.n*5),true));return;
+    w.snakes.push(makeSnake(w,x,y,h?Math.atan2(-y,-x):rnd()*Math.PI*2,14+rnd()*Math.min(90,w.n?10+w.n*5:20+w.top/4),true));return;
   }
 }
 // Turning speeds up with the level, but less than the snake does, so faster levels need earlier turns
@@ -875,7 +921,7 @@ function blend(a,b){
 const progress=(w,k)=>k==='score'?w.score:k==='kill'?w.kills:k==='len'?Math.floor(w.snakes[0].len):w.ate[k]||0;
 function markTasks(w){
   w.cfg.tasks.forEach(([k,n],i)=>{if(!w.done[i]&&progress(w,k)>=n){w.done[i]=true;w.ev.push({t:'task',i})}});
-  return w.done.every(Boolean);
+  return w.done.length>0&&w.done.every(Boolean);
 }
 function tickWorld(w,dt,rnd=Math.random){
   if(w.state!=='playing'&&w.state!=='menu')return;
@@ -892,7 +938,7 @@ function tickWorld(w,dt,rnd=Math.random){
     for(const s of w.snakes){
       const d=dist(f,s),R=girth(s);
       if(d<R+.35){
-        s.len=Math.min(s===me?420:140,s.len+f.v*GROW);
+        s.len=Math.min(s===me?w.n?420:LONGEST:140,s.len+f.v*GROW);
         if(s===me){w.score+=f.v;w.ate[f.kind]=(w.ate[f.kind]||0)+1;w.ev.push({t:'eat',x:f.x,y:f.y,v:f.v})}
         return false;
       }
@@ -900,6 +946,10 @@ function tickWorld(w,dt,rnd=Math.random){
     }
     return w.cfg.half>0||dist(f,me)<FAR+3;
   });
+  if(!w.n&&me.len>w.top){
+    const was=w.cfg.season;w.top=me.len;Object.assign(w.cfg,endlessCfg(w.top));
+    if(w.cfg.season!==was)w.ev.push({t:'season'});
+  }
   const down=[];
   if(!markTasks(w)){
     // For the first moments other snakes can't hurt you; fences and trees always can
@@ -1428,9 +1478,11 @@ function drawCrawler(s,now){
   // The last point slides along so the tail doesn't jump from square to square
   if(n>1&&n>=Math.ceil(s.len)){const k=s.since/SEG,a=pts[n],b=pts[n-1];pts[n]=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
   const thin=Math.min(9,pts.length-1),body=pts.length-1-thin;
+  // A very long snake is mostly out of sight, and those parts aren't drawn
+  const me=w.snakes[0],off=p=>Math.abs(p[0]-me.x)>w.view[0]*1.5+3||Math.abs(p[1]-me.y)>w.view[1]+3,skip=pts.map((p,i)=>i>0&&off(p)&&off(pts[i-1]));
   const run=(k,dx,dy,color,taper=true)=>{
     ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=R*2*k;ctx.beginPath();ctx.moveTo(pts[0][0]+dx,pts[0][1]+dy);
-    for(let i=1;i<=body;i++)ctx.lineTo(pts[i][0]+dx,pts[i][1]+dy);
+    for(let i=1;i<=body;i++)ctx[skip[i]?'moveTo':'lineTo'](pts[i][0]+dx,pts[i][1]+dy);
     ctx.stroke();
     if(!taper||thin<2)return;
     // The tail is one outline that narrows to a rounded tip
@@ -1448,7 +1500,7 @@ function drawCrawler(s,now){
   run(1,0,0,look[1]);run(.82,-.03,-.04,look[0]);
   ctx.strokeStyle=look[2];ctx.lineWidth=.16*R/.4;
   for(let d=1.25;d<(n-3)*SEG;d+=1.05){
-    const f=(d-s.since)/SEG,i=Math.floor(f),a=T[i],b=T[i+1];if(i<0||!b)continue;
+    const f=(d-s.since)/SEG,i=Math.floor(f),a=T[i],b=T[i+1];if(i<0||!b||skip[i+1])continue;
     const h=Math.hypot(b[0]-a[0],b[1]-a[1]);if(h<.05)continue;
     const x=a[0]+(b[0]-a[0])*(f-i),y=a[1]+(b[1]-a[1])*(f-i),ux=(b[0]-a[0])/h,uy=(b[1]-a[1])/h,r=R*.62*Math.min(1,(n-i)/8);
     ctx.beginPath();ctx.moveTo(x-uy*r,y+ux*r);ctx.quadraticCurveTo(x-ux*.12,y-uy*.12,x+uy*r,y-ux*r);ctx.stroke();
@@ -1542,7 +1594,8 @@ function radar(dpr){
 // ---------- Adventure: levels and screens ----------
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 // The words of level n: its name, a tip, and what is new in it
-const told=n=>{const[name,tip,news]=TX.lvs[(n-1)%12];return{name,tip,news}};
+const told=n=>{const[name,tip,news]=n?TX.lvs[(n-1)%12]:[TX.endless,TX.endTip,TX.endNews];return{name,tip,news}};
+const titled=n=>n?TX.named(n,told(n).name):TX.endless;
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2.4 0h5.2V7a2.6 2.6 0 0 0-5.2 0z"/></svg>';
 const SPK='<path d="M4 9v6h4l5 4V5L8 9z"/>',SOUND=on=>`<svg viewBox="0 0 24 24">${SPK}${on?'<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
 function home(){
@@ -1570,9 +1623,9 @@ function checklist(id){
 // The intro card. What can end the run is read from the level itself, so it is always right.
 function brief(){
   const c=levelCfg(w.n),risks=[c.half&&TX.fence,c.trees&&TX.tree,(w.party||c.rivals)&&TX.snake].filter(Boolean);
-  $('btitle').textContent=TX.named(w.n,told(w.n).name);
+  $('btitle').textContent=titled(w.n);$('bgoal').textContent=w.n?TX.hTasks:TX.hGoal;$('bboard').hidden=!ranked||!!w.n;$('bend').hidden=!!w.n;
   checklist('btasks');$('bhow').hidden=!c.tasks.some(t=>t[0]==='kill');
-  $('bsl').hidden=$('bspeed').hidden=w.n===1;$('bspeed').textContent=TX.pace(pace(c));
+  $('bsl').hidden=$('bspeed').hidden=w.n<2;$('bspeed').textContent=TX.pace(pace(c));
   $('bnew').textContent=(w.party?TX.race+' ':'')+(c.year>1?TX.yearNews(c.year):'')+told(w.n).news;
   $('bgo').disabled=!!w.party;$('bgo').textContent=w.party?net.count:TX.start;$('bback').textContent=w.party?TX.leave:TX.levels;
   $('bavoid').textContent=TX.lose(new Intl.ListFormat(LANGS[set.lang],{type:'disjunction'}).format(risks));
@@ -1584,10 +1637,10 @@ function screens(){
   if(s!=='playing')$('toast').classList.add('off');
   $('adv').classList.toggle('snow',w.cfg.season===3);
   $('asound').innerHTML=SOUND(set.sound);$('asound').setAttribute('aria-label',TX.soundIs(set.sound));
-  $('lname').textContent=TX.named(w.n,told(w.n).name);checklist('ltasks');$('ctasks').hidden=s==='over';if(!['menu','ready','playing','over'].includes(s))checklist('ctasks');
+  $('lname').textContent=titled(w.n);checklist('ltasks');gauge();$('ctasks').hidden=s==='over';if(!['menu','ready','playing','over'].includes(s))checklist('ctasks');
   const next=told(w.n+1),all=w.done.length,did=w.done.filter(Boolean).length;
   const ran=w.why==='snake'?TX.ranInto(called(w.by)):w.why==='tree'?TX.hitTree:TX.hitFence;
-  const c=(w.party?{
+  const c=!w.n?endCard(ran):(w.party?{
     paused:[TX.named(w.n,told(w.n).name),TX.runs,'',TX.resume],
     dead:[ran,TX.summary(w.score,did,all,clock(w.t-w.snakes[0].born)),TX.zero,TX.backIn],
     over:[['',net.seat].includes(net.won)?TX.youWin:TX.wins(nameAt(net.won)),'',w.lead?TX.next(next.name,next.tip):TX.hostNext(nameAt(net.boss)),TX.nextLevel]
@@ -1596,19 +1649,33 @@ function screens(){
     dead:[ran,TX.summary(w.score,did,all,clock(w.t)),told(w.n).tip,TX.retry],
     clear:[w.n%12?TX.passed(w.n):TX.fullYear,TX.cleared(w.score,clock(w.t))+(w.fresh?TX.newTime:''),w.n%12?TX.next(next.name,next.tip):TX.nextYear(levelCfg(w.n+1).year),TX.nextLevel]
   })[s];
-  $('cgo').hidden=s==='over'&&!w.lead;$('cback').textContent=!w.party?TX.levels:s==='over'&&w.lead?TX.toRoom:TX.leave;crew();
+  $('cgo').hidden=s==='over'&&!w.lead;$('cback').textContent=!w.party?TX.levels:s==='over'&&w.lead?TX.toRoom:TX.leave;crew();podium();
   if(c)[$('cttl').textContent,$('cmsg').textContent,$('cnext').textContent,$('cgo').textContent]=c;
 }
+// Endless: how long you are, your longest ever, and the one to beat
+function gauge(){
+  const on=!w.n&&!['menu','ready'].includes(w.state);$('gauge').hidden=!on;if(!on)return;
+  const len=Math.floor(w.snakes[0].len),lead=chart?.top[0],list=[[TX.length,len],[TX.yourBest,Math.max(best.endless||0,Math.floor(w.top))],...lead?[[`${TX.first} · ${lead[0]}`,lead[1]]]:[]],key=JSON.stringify(list);
+  if($('gauge').dataset.key===key)return;
+  $('gauge').dataset.key=key;$('gauge').replaceChildren(...list.flat().map((x,i)=>{const e=document.createElement(i%2?'dd':'dt');e.textContent=x;return e}));
+}
+function endCard(ran){
+  const sum=TX.endSum(Math.floor(w.top),clock(w.t)),mine=TX.bestLen(best.endless||0),glue=TX.stop==='。'?'':' ';
+  return{paused:[TX.paused,sum,mine,TX.resume],dead:[w.fresh?TX.newBest:ran,(w.fresh?ran+TX.stop:'')+sum,(w.fresh?'':mine)+(user||!ranked?'':(w.fresh?'':glue)+TX.boardLogin),TX.retry]}[w.state];
+}
+// Your longest is kept at every pause as well, so closing the page loses nothing
+function tally(){const n=Math.floor(w.top);w.fresh=n>w.was;if(n>(best.endless||0)){best.endless=n;keep()}}
 function letGo(){held.clear();mouse=stick=thumb=null;aimPad(null);push.key=push.ptr=push.btn=false}
 // A new level opens with its intro card; trying again goes straight in
 function play(n,again){
-  pick=n;w=makeWorld(n);abits=[];apops=[];jolt=0;zoom=1;chain=0;letGo();
+  if(n)pick=n;w=makeWorld(n);abits=[];apops=[];jolt=0;zoom=1;chain=0;letGo();
   if(!again){w.state='ready';quietUntil=performance.now()+250}
+  if(!n){w.was=best.endless||0;if(!again)survey()}
   screens();
-  if(again){$('tname').textContent=TX.named(n,told(n).name);$('ttip').textContent=told(n).tip;$('toast').classList.remove('off');toastOff=3}
+  if(again){$('tname').textContent=titled(n);$('ttip').textContent=told(n).tip;$('toast').classList.remove('off');toastOff=3}
 }
 function levels(stay){if(w?.party&&net&&stay!==true)return quit();w=makeWorld(4,Math.random,true);w.cfg.season=levelCfg(pick).season;abits=[];apops=[];jolt=0;letGo();home();screens()}
-function hold(){if(w.state==='playing'){w.state='paused';letGo()}else if(w.state==='paused')w.state='playing';screens()}
+function hold(){if(w.state==='playing'){w.state='paused';letGo();if(!w.n)tally()}else if(w.state==='paused')w.state='playing';screens()}
 function onward(){if(performance.now()<quietUntil)return;if(w.party){if(w.state==='paused')hold();else if(w.state==='dead')rejoin();else if(w.lead)launch(w.n+1);return}if(w.state==='paused')hold();else if(w.state==='clear')play(w.n+1);else play(w.n,true)}
 function setMode(m){
   mode=m;$('adv').hidden=m!=='adv';$('scene').style.display=m==='adv'?'none':'';
@@ -1628,7 +1695,8 @@ function react(e){
   else if(e.t==='task'){if(w.state==='playing'){const m=w.snakes[0];beep([[784,0,.1],[988,.09,.1],[1319,.18,.22]]);apops.push({x:m.x,y:m.y-1.2-apops.filter(p=>p.task).length*1.1,task:true,s:'✓ '+TX.task[w.cfg.tasks[e.i][0]](w.cfg.tasks[e.i][1]),life:1900,px:20})}}
   else if(e.t==='late')burst(e.x,e.y,8,['#ffb3a0','#ffffff'],.003);
   else if(e.t==='gone')burst(e.x,e.y,12,['#ffffff','#ffd9c9']);
-  else if(e.t==='dead'){if(!demo){jolt=calm.matches?0:350;beep([[220,0,.18],[147,.14,.35]],'sawtooth');quietUntil=now+450}burst(e.x,e.y,18,['#ffffff','#7e89ad'])}
+  else if(e.t==='season'){toast(TX.seasons[w.cfg.season]);beep([[659,0,.1],[784,.09,.1],[988,.18,.2]])}
+  else if(e.t==='dead'){if(!w.n){tally();if(!running)survey()}if(!demo){jolt=calm.matches?0:350;beep([[220,0,.18],[147,.14,.35]],'sawtooth');quietUntil=now+450}burst(e.x,e.y,18,['#ffffff','#7e89ad'])}
   else if(e.t==='clear'){
     beep([[523,0,.15],[659,.12,.15],[784,.24,.15],[1047,.36,.4]]);quietUntil=now+450;
     w.fresh=!!prog.times[w.n]&&w.t<prog.times[w.n];if(!prog.times[w.n]||w.fresh)prog.times[w.n]=Math.round(w.t*10)/10;
@@ -1647,7 +1715,7 @@ function advFrame(now,dt){
     const ev=w.ev;w.ev=[];
     if(!live&&w.snakes[0].dead){levels();return}
     ev.forEach(react);
-    if(live&&ev.length)screens();
+    if(live&&ev.length)screens();else if(live&&!w.n)gauge();
   }
   drawWorld(now,dt);
 }
@@ -1719,7 +1787,7 @@ $('boost').addEventListener('pointerdown',e=>{e.preventDefault();push.btn=true})
 for(const n of['pointerup','pointercancel','pointerleave'])$('boost').addEventListener(n,()=>push.btn=false);
 $('tiles').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.n)choose(+b.dataset.n)};
 $('yback').onclick=()=>choose(pick-12);$('ynext').onclick=()=>choose(Math.min(prog.open,pick+12));
-$('play').onclick=()=>play(pick);$('bgo').onclick=begin;$('bback').onclick=levels;$('cgo').onclick=onward;$('cback').onclick=()=>{if(w.party&&w.state==='over'&&w.lead)say({t:'room'});else levels()};$('apause').onclick=hold;
+$('play').onclick=()=>play(pick);$('endless').onclick=()=>play(0);$('bgo').onclick=begin;$('bback').onclick=levels;$('cgo').onclick=onward;$('cback').onclick=()=>{if(w.party&&w.state==='over'&&w.lead)say({t:'room'});else levels()};$('apause').onclick=hold;
 $('asound').onclick=()=>noise(!set.sound);
 $('toclassic').onclick=()=>setMode('classic');$('toadv').onclick=()=>setMode('adv');
 function fitWorld(){
@@ -1736,7 +1804,7 @@ function label(){
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=TX[e.dataset.t];
   for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',TX[e.dataset.a]);
   if(!$('steps').hidden)$('steps').textContent=steps();
-  tune();account();room();
+  tune();account();room();board();
 }
 function tune(){
   for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.l===set.lang);
@@ -1787,8 +1855,8 @@ function arrive(l){
   // What was played before logging in moves into the account
   const guest=user||!l?null:{...prog,best};
   if(guest)for(const k of['snake.adv','snake.best'])localStorage.removeItem(k);
-  user=l;synced=joining=false;wear(blend(stored(),guest));
-  account();room();sync();
+  user=l;synced=joining=false;chart=null;wear(blend(stored(),guest));
+  account();room();sync();screens();if(!running)survey();
 }
 addEventListener('storage',e=>{if(e.key===LOGIN||e.key===null)arrive(logged())});
 function sync(){
@@ -1808,7 +1876,7 @@ function sync(){
       if(user?.id===id){wear(blend({...prog,best},all));synced=!more}
       return;
     }
-  })().catch(e=>{synced=false;if(e==='out'&&user?.token===token){localStorage.removeItem(LOGIN);arrive(null)}}).finally(()=>{running=null;if(more){more=false;sync()}account()});
+  })().catch(e=>{synced=false;if(e==='out'&&user?.token===token){localStorage.removeItem(LOGIN);arrive(null)}}).finally(()=>{running=null;if(more){more=false;sync()}account();if(!running&&($('top').open||!w.n&&w.state==='dead'))survey()});
   account();
   return running;
 }
@@ -1848,6 +1916,37 @@ $('out').onclick=async()=>{
   waiting=true;wrong('');if(!synced)await sync();waiting=false;
   if(user){const{token}=user;localStorage.removeItem(LOGIN);word='bye';arrive(null);call('POST','/logout',{},token).catch(()=>{})}
 };
+
+// ---------- The leaderboard of Endless ----------
+// Your longest snake is part of your progress, and the server puts it on the board. chart: {top:[[name,length],...],me:{rank,len} or null}
+const ranked=!!API&&window.top===window;
+let chart=null,chartNote='',asked=0;
+async function survey(){
+  if(!ranked)return;
+  const mine=++asked;let got=null,note='';if(!chart)chartNote='wait';board();
+  try{got=await call('GET','/board',null,user?.token)}catch(e){note=typeof e==='string'?e:'oops'}
+  if(mine!==asked)return;
+  chart=got||chart;chartNote=note;board();gauge();podium();
+}
+// The first n places, and yours if it is further down
+function places(el,n){
+  const me=chart.me,list=chart.top.slice(0,n).map(([name,len],i)=>[i+1,name,len]);
+  if(me&&me.rank>list.length)list.push([me.rank,user?.name||TX.you,me.len]);
+  el.replaceChildren(...list.map(r=>{const li=document.createElement('li');li.className=r[0]===me?.rank?'me':'';li.append(...['em','span','b'].map((t,i)=>{const e=document.createElement(t);e.textContent=r[i];return e}));return li}));
+}
+function podium(){
+  const on=!w.n&&w.state==='dead'&&!!chart?.top.length;$('podium').hidden=!on;$('cboard').hidden=!ranked||!!w.n||w.state!=='dead';
+  if(on)places($('podium'),5);
+}
+function board(){
+  if(!$('top').open)return;
+  $('toplist').hidden=!chart?.top.length;if(chart)places($('toplist'),20);
+  $('topnote').textContent=chartNote?TX.note[chartNote]:[chart?.top.length?'':TX.boardEmpty,user?chart?.me?TX.boardSeen:'':TX.boardLogin].filter(Boolean).join(TX.stop==='。'?'':' ');
+  $('topnote').classList.toggle('bad',!['','wait'].includes(chartNote));$('toplogin').hidden=!!user;
+}
+$('toboard').hidden=!ranked;
+$('toboard').onclick=$('bboard').onclick=$('cboard').onclick=()=>{pop('top');survey()};
+$('toplogin').onclick=()=>$('me').onclick();
 
 // ---------- Playing with friends ----------
 // A room is a small program on the game server (server/src/party.js) with a six-letter code. It keeps the seats, the level and the round,
@@ -2128,7 +2227,7 @@ const hot=window.claude?.hot;
 function boot(d){
   if(d?.g?.body){g=d.g;acc=d.acc||0;if(g.state==='playing')g.state='paused';ang=Math.atan2(g.dir[1],g.dir[0])}
   label();pick=prog.open;
-  if(d?.w?.snakes?.length&&d.w.done){w=d.w;if(w.state==='playing')w.state='paused';pick=w.n;home();screens()}else levels();
+  if(d?.w?.snakes?.length&&d.w.done){w=d.w;if(w.state==='playing')w.state='paused';if(w.n)pick=w.n;home();screens()}else levels();
   if(d?.mode==='classic')setMode('classic');
   fit();fitWorld();rw.observe(wc);ro.observe(cv);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});night.addEventListener('change',mow);
   menu();show();requestAnimationFrame(frame);
